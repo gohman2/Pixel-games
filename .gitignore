@@ -1,0 +1,27 @@
+# Ключи подписи и пароли: никогда не коммитить
+*.jks
+*.keystore
+keystore.properties
+
+# Сборка
+build/
+out/
+dist/
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Системные
+.DS_Store
+Thumbs.db

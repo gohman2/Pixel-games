@@ -1,0 +1,17 @@
+// Гладкая графика: спрайты рисуются крупно, а размеры в коде остаются прежними
+const cnv = (w, h, k = 1) => { const o = document.createElement('canvas'), A = Math.max(1, Math.ceil(w * k)), B = Math.max(1, Math.ceil(h * k)); o.width = A; o.height = B; const x = o.getContext('2d'); x.scale(k, k); x.lineCap = x.lineJoin = 'round'; x.imageSmoothingQuality = 'medium'; Object.defineProperty(o, 'width', { value: w }); Object.defineProperty(o, 'height', { value: h }); o.ss = k; return o; };
+{ const P = CanvasRenderingContext2D.prototype, D = P.drawImage; P.drawImage = function (s, ...a) { const k = s.ss; if (!k) return D.call(this, s, ...a); if (a.length === 2) return D.call(this, s, a[0], a[1], s.width, s.height); if (a.length === 4) return D.call(this, s, ...a); return D.call(this, s, a[0] * k, a[1] * k, a[2] * k, a[3] * k, a[4], a[5], a[6], a[7]); }; }
+let SPK = 3; // плотность спрайта
+spr = (w, h, f) => { const o = cnv(w, h, SPK), x = o.getContext('2d'); f(pen(x), x); return o; };
+const half = s => s.half || (s.half = (() => { const o = cnv(s.width, s.height, s.ss / 2); o.getContext('2d').drawImage(s, 0, 0, s.width, s.height); return o; })());
+const lod = (s, px) => { while (s.ss && s.width * s.ss > px * 2.1 && s.width * s.ss > 24) s = half(s); return s; };
+const flipS = s => s.fl || (s.fl = (() => { const o = cnv(s.width, s.height, s.ss || 1), x = o.getContext('2d'); x.translate(s.width, 0); x.scale(-1, 1); x.drawImage(s, 0, 0, s.width, s.height); return o; })());
+const mx = (a, b, t) => { t = Math.round(Math.max(0, Math.min(1, t)) * 32); return memo('m' + a + b + t, () => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), k = t / 32, L = s => Math.round((p >> s & 255) + ((q >> s & 255) - (p >> s & 255)) * k); return '#' + (1 << 24 | L(16) << 16 | L(8) << 8 | L(0)).toString(16).slice(1); }); };
+// Неоновая трубка и надпись
+const calmCol = q => mx(q, '#9a7868', .08);
+const tube = (x, d, col, lw = 2) => { col = calmCol(col); const p = typeof d === 'string' ? new Path2D(d) : d; x.save(); x.strokeStyle = col; x.shadowColor = col; x.shadowBlur = lw * 7; x.lineWidth = lw * 1.3; x.stroke(p); x.shadowBlur = 0; x.strokeStyle = mx(col, '#ffffff', .45); x.lineWidth = lw * .4; x.stroke(p); x.restore(); };
+const FB = '"Russo One","Press Start 2P",sans-serif', FS = 'Lobster,"Russo One",cursive';
+const ntext = (x, s, X0, Y, z, col, f = FB, mw) => { col = calmCol(col); x.save(); x.font = z + 'px ' + f; x.textAlign = 'center'; x.textBaseline = 'middle'; const w = x.measureText(s).width; if (mw && w > mw) { x.translate(X0, Y); x.scale(mw / w, 1); X0 = Y = 0; } x.strokeStyle = col; x.shadowColor = col; x.shadowBlur = 12; x.lineWidth = Math.max(1.4, z * .1); x.fillStyle = col + '55'; x.fillText(s, X0, Y); x.strokeText(s, X0, Y); x.shadowBlur = 0; x.strokeStyle = mx(col, '#ffffff', .65); x.lineWidth = Math.max(.6, z * .045); x.strokeText(s, X0, Y); x.restore(); };
+const grad = (x, y0, y1, cs) => { const g = x.createLinearGradient(0, y0, 0, y1); cs.forEach((q, i) => g.addColorStop(i / (cs.length - 1), q)); return g; };
+// объём на готовом спрайте
+const shade = o => { const x = o.getContext('2d'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = grad(x, 0, o.height, ['rgba(255,255,255,.22)', 'rgba(255,255,255,.04)', 'rgba(20,6,50,.05)', 'rgba(20,6,50,.42)']); x.fillRect(0, 0, o.width, o.height); x.globalCompositeOperation = 'source-over'; return o; };

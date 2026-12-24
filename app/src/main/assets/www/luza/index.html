@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ночная луза</title>
+<meta name="claude:search" content="Ретро-бильярд в духе 16-битных приставок: 30 столов разной формы в пяти местах, от бара до космоса. Игрок целится, выбирает силу и винт, забивает шары и собирает звёзды. Есть экран управления для телефона и компьютера. Пиксельная графика, синтезированная музыка и звуки. Pool, billiards, похоже на Side Pocket и Lunar Pool.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top" hidden>
+  <button id="bPause" aria-label="Пауза"><i class="pz"></i></button>
+  <div id="hName"></div>
+  <div id="hLives" role="img"></div>
+  <div class="num"><span>Очки</span><b id="hScore">0</b></div>
+  <div class="num"><span>Удары</span><b id="hShots">0</b></div>
+</header>
+<main id="stage">
+  <canvas id="cv" aria-label="Бильярдный стол"></canvas>
+  <p id="tip" hidden></p>
+  <section id="title">
+    <h1>Ночная <br>луза</h1>
+    <div class="col">
+      <button id="bPlay" class="big">Играть</button>
+      <button id="bMap">Выбрать стол</button>
+      <button id="bHelp">Управление</button>
+      <button id="bFull" data-a="full" hidden>Во весь экран</button>
+    </div>
+  </section>
+</main>
+<footer id="bot" hidden>
+  <div id="spin" role="application" tabindex="0" aria-label="Винт: точка удара по битку"><i></i></div>
+  <div id="mid">
+    <div id="left" role="img"></div>
+    <div id="pow" role="slider" tabindex="0" aria-label="Сила удара" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><span>Потяни и отпусти</span></div>
+  </div>
+</footer>
+<section id="map" hidden>
+  <div class="bar"><button id="bBack">Назад</button><b id="mStars"></b></div>
+  <div id="worlds"></div>
+</section>
+<section id="card" hidden><div id="box"></div></section>
+<script src="physics.js"></script>
+<script src="levels.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Приключения Мистера Баклажана</title>
+<meta name="claude:search" content="Весёлый пиксельный платформер по книжке сказок про Мистера Баклажана: котелок, приклеенные усы и лужа, которая всегда спасает. Шесть уровней: огород и погоня Кукурузы, побег с кухни бабы Зины, ярмарка, зима с вороной Клавой, морской бой с пиратами и день рождения. Управление с клавиатуры и кнопками на экране телефона, своя музыка. Детская игра, ретро-платформер, бродилка.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#4b8036;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:"Press Start 2P",monospace}
+#cv{position:absolute;display:block;touch-action:none}
+#ui{display:none}
+body.touch.play #ui{display:block}
+#ui button{position:fixed;border:3px solid #3a2430;color:#3a2430;background:#fdf8eae0;font:11px/1.2 "Press Start 2P",monospace;padding:0;touch-action:none;border-radius:18px;opacity:.82}
+#ui button.on{background:#f5c334;opacity:1;transform:scale(.95)}
+#bL,#bR{width:76px;height:76px;bottom:max(16px,env(safe-area-inset-bottom))}
+#ui #bL,#ui #bR{font-size:24px}
+#bL{left:max(14px,env(safe-area-inset-left))}#bR{left:calc(max(14px,env(safe-area-inset-left)) + 86px)}
+#ui #bJ{width:92px;height:92px;border-radius:50%;right:max(14px,env(safe-area-inset-right));bottom:max(44px,calc(env(safe-area-inset-bottom) + 30px));background:#74b854e6}
+#ui #bA{width:80px;height:80px;border-radius:50%;right:calc(max(14px,env(safe-area-inset-right)) + 102px);bottom:max(14px,env(safe-area-inset-bottom));background:#a673b0e6;color:#fff;font-size:9px}
+#ui #bA.on,#ui #bJ.on{background:#f5c334;color:#3a2430}
+#ui #bP{width:46px;height:44px;border-radius:10px;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+body.tall #bL,body.tall #bR{bottom:max(60px,calc(env(safe-area-inset-bottom) + 40px))}
+body.tall #ui #bJ{bottom:max(100px,calc(env(safe-area-inset-bottom) + 80px))}body.tall #ui #bA{bottom:max(46px,calc(env(safe-area-inset-bottom) + 30px))}
+@media(max-width:380px){#bL,#bR{width:64px}#bR{left:calc(max(14px,env(safe-area-inset-left)) + 72px)}#ui #bJ{width:80px;height:80px}#ui #bA{width:70px;height:70px;right:calc(max(14px,env(safe-area-inset-right)) + 86px)}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Игра Приключения Мистера Баклажана"></canvas>
+<div id="ui"><button id="bL" aria-label="Влево">◀</button><button id="bR" aria-label="Вправо">▶</button><button id="bA">КАТИСЬ</button><button id="bJ">ПРЫГ</button><button id="bP" aria-label="Пауза">II</button></div>
+<script src="sprites.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
