@@ -44,3 +44,8 @@
 | screenshot-1 … screenshot-8 | Скриншоты для телефона (до 8 штук) |
 
 Скриншоты 1–3 вертикальные (полка), 4–8 горизонтальные (игры, 1920 x 1080).
+
+## Контакты разработчика (Play Console → Карточка магазина)
+
+E-mail: gohman2@gmail.com
+Политика конфиденциальности: https://github.com/gohman2/Pixel-games/blob/main/store/privacy-policy.md
