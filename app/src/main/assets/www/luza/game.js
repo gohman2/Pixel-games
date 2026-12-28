@@ -13,7 +13,7 @@ const fails = {};
 const pic = (rows, c) => `<svg viewBox="0 0 ${rows[0].length} ${rows.length}">${rows.map((r, y) => [...r].map((v, x) => v === '.' ? '' : `<path fill="${v === '#' ? c : v === 'o' ? '#fff3d8' : '#12060a'}" d="M${x} ${y}h1.02v1.02h-1.02z"/>`).join('')).join('')}</svg>`;
 const HEART = ['.##.##.', '#o#####', '#######', '.#####.', '..###..', '...#...'];
 const STAR = ['....#....', '....#....', '...###...', '#########', '.#######.', '..#####..', '..#####..', '.##...##.', '.#.....#.'];
-const stars = n => `<div class="st" role="img" aria-label="Звёзд: ${n} из 3">${[1, 2, 3].map(i => pic(STAR, i <= n ? '#f0b63c' : '#5a3440')).join('')}</div>`;
+const stars = n => `<div class="st" role="img" aria-label="${__t('Звёзд:')} ${n} ${__t('из 3')}">${[1, 2, 3].map(i => pic(STAR, i <= n ? '#f0b63c' : '#5a3440')).join('')}</div>`;
 const worldOf = i => WORLDS[Math.floor(i / 6)];
 const par = L => L.one ? 1 : L.b.length + 1;
 
@@ -70,7 +70,7 @@ function begin(i) {
   document.documentElement.style.setProperty('--ui', world.ui);
   show('play'); hud(); setSpin(0, 0); setPow(0);
   Snd.music(world.floor);
-  tip(L.tip + (i === 0 ? (matchMedia('(pointer: coarse)').matches ? ' Веди пальцем по столу, чтобы целиться.' : ' Мышью целься, зажми и тяни назад, отпусти.') : ''));
+  tip(L.tip + (i === 0 ? (matchMedia('(pointer: coarse)').matches ? __t(' Веди пальцем по столу, чтобы целиться.') : __t(' Мышью целься, зажми и тяни назад, отпусти.')) : ''));
 }
 function dress() { for (const b of g.S.balls) { b.M = mkM(); spinM(b.M, hash(b.id, 3) * 14 - 7, hash(b.id, 5) * 14 - 7, R); } }
 let tipT = 0;
@@ -82,11 +82,11 @@ function aimNearest() {
 function hud() {
   $('hName').innerHTML = `<b>${g.i + 1}</b><span>. ${g.L.n}</span>`;
   $('hLives').innerHTML = Array.from({ length: g.max }, (_, i) => pic(HEART, i < g.lives ? '#f2542d' : '#3a0c18')).join('');
-  $('hLives').setAttribute('aria-label', 'Жизни: ' + g.lives);
+  $('hLives').setAttribute('aria-label', __t('Жизни: ') + g.lives);
   $('hShots').textContent = g.shots + '/' + par(g.L);
   const live = g.S.balls.filter(b => b.id && b.on);
   $('left').innerHTML = live.map(b => `<i class="${b.id > 8 ? 's' : ''}" style="--c:${['', '#f0b323', '#2464c8', '#d9322e', '#7a3fa8', '#f07820', '#1f8f4e', '#8f2430', '#2b2730'][b.id > 8 ? b.id - 8 : b.id]}"></i>`).join('');
-  $('left').setAttribute('aria-label', 'Осталось шаров: ' + live.length);
+  $('left').setAttribute('aria-label', __t('Осталось шаров: ') + live.length);
 }
 function setPow(p) { if (g) g.pow = p; $('pow').style.setProperty('--p', p * 100 + '%'); $('pow').classList.toggle('on', p > 0); $('pow').setAttribute('aria-valuenow', Math.round(p * 100)); }
 function setSpin(x, y) { const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } g.spin = [x, y]; const i = $('spin').firstChild; i.style.left = 50 + x * 36 + '%'; i.style.top = 50 - y * 36 + '%'; }
@@ -106,14 +106,14 @@ const events = (type, b, v, o) => {
   else if (type === 'port') { Snd.play('port', v, b.x); burst(b.x, b.y, col('#6fd8c8'), 14, 110); burst(o[0], o[1], col('#6fd8c8'), 10, 80); }
   else if (type === 'pot') {
     g.sinks.push({ b, p: b.pk, a: 0 });
-    if (!b.id) { Snd.play('scratch'); pop(b.pk.x, b.pk.y, 'Биток упал!', '#ff8a5a'); return; }
+    if (!b.id) { Snd.play('scratch'); pop(b.pk.x, b.pk.y, __t('Биток упал!'), '#ff8a5a'); return; }
     const left = g.S.balls.some(q => q.id && q.on && q.id !== 8);
     g.pots.push(b);
-    if (g.L.eight && b.id === 8 && left) { Snd.play('miss'); pop(b.pk.x, b.pk.y, 'Рано!', '#ff8a5a'); g.early = b; return; }
+    if (g.L.eight && b.id === 8 && left) { Snd.play('miss'); pop(b.pk.x, b.pk.y, __t('Рано!'), '#ff8a5a'); g.early = b; return; }
     const m = Math.min(5, g.combo + g.pots.length), pts = 100 * m + (b.rails ? 50 : 0);
     g.score += pts; Snd.play('pot', Math.min(6, m), b.x);
     pop(b.pk.x, b.pk.y, '+' + pts, m > 2 ? '#f0b63c' : '#ffe9c4');
-    if (b.rails) pop(b.pk.x, b.pk.y + 12, 'от борта');
+    if (b.rails) pop(b.pk.x, b.pk.y + 12, __t('от борта'));
     burst(b.pk.x, b.pk.y, BALLC[b.id > 8 ? b.id - 8 : b.id], 18, 100); shake = Math.max(shake, 2);
     hud();
   }
@@ -145,20 +145,20 @@ function endShot() {
     if (!n) hurt = true;
     g.combo = hurt ? 0 : g.combo + n;
     if (n > 1 && !hurt) {
-      const x = W / 2, y = H / 2, t = ['', '', 'Дубль!', 'Триплет!'][n] || 'Разгром!';
+      const x = W / 2, y = H / 2, t = ['', '', __t('Дубль!'), __t('Триплет!')][n] || __t('Разгром!');
       g.score += 200 * (n - 1); pop(x, y, t, '#f0b63c', 1);
-      if (g.lives < g.max) { g.lives++; Snd.play('life'); pop(x, y + 22, '+1 жизнь'); }
+      if (g.lives < g.max) { g.lives++; Snd.play('life'); pop(x, y + 22, __t('+1 жизнь')); }
     }
   }
   if (hurt) {
-    g.lives--; if (!scratch && !g.early) { Snd.play('miss'); pop(cue.x, cue.y - 12, g.L.one ? 'Не все!' : 'Мимо', '#ff8a5a'); }
+    g.lives--; if (!scratch && !g.early) { Snd.play('miss'); pop(cue.x, cue.y - 12, g.L.one ? __t('Не все!') : __t('Мимо'), '#ff8a5a'); }
     if (g.lives <= 0) { hud(); return lose(); }
-    if (g.L.one) { g.S = newState(g.T); dress(); g.score = 0; g.sinks = []; if (g.shots === 2 && g.L.hint) tip('Нажми H или на имя стола, и я покажу линию удара.'); }
+    if (g.L.one) { g.S = newState(g.T); dress(); g.score = 0; g.sinks = []; if (g.shots === 2 && g.L.hint) tip(__t('Нажми H или на имя стола, и я покажу линию удара.')); }
   }
   g.pots = []; g.early = null; g.ph = 'aim'; setPow(0); setSpin(0, 0);
   if (!g.L.one) aimNearest(); hud();
 }
-function hint() { if (g && g.ph === 'aim' && g.L.hint) { g.ang = g.L.hint[0]; g.ghost = g.L.hint[1]; g.hinted = 1; tip('Линия выставлена. Сила: ' + Math.round(g.ghost * 100) + '%.'); setSpin(0, 0); } }
+function hint() { if (g && g.ph === 'aim' && g.L.hint) { g.ang = g.L.hint[0]; g.ghost = g.L.hint[1]; g.hinted = 1; tip(__t('Линия выставлена. Сила: ') + Math.round(g.ghost * 100) + '%.'); setSpin(0, 0); } }
 function win() {
   g.ph = 'over'; const i = g.i, p = par(g.L);
   let s = g.L.one ? (g.shots === 1 ? 3 : g.shots <= 3 ? 2 : 1) : g.shots <= p ? 3 : g.shots <= p + 3 ? 2 : 1;
@@ -170,23 +170,23 @@ function win() {
   const me = g; setTimeout(() => {
     if (g !== me) return;
     const last = i === LEVELS.length - 1, all = Object.values(save.best).reduce((a, b) => a + b.p, 0);
-    card(`<h2>${last ? 'Ночь пройдена!' : g.L.one ? 'Трюк удался!' : 'Стол чист!'}</h2>${stars(s)}<dl><dt>Ударов</dt><dd>${g.shots}</dd><dt>За жизни</dt><dd>+${bonus}</dd><dt>Очки${rec && old.p ? ', рекорд' : ''}</dt><dd>${g.score}</dd>${last ? `<dt>Очки за всю игру</dt><dd>${all}</dd>` : ''}</dl><div class="col">${last ? '' : '<button class="big" data-a="next">Дальше</button>'}<button data-a="again">Ещё раз</button><button data-a="map">Столы</button></div>`);
+    card(`<h2>${last ? __t('Ночь пройдена!') : g.L.one ? __t('Трюк удался!') : __t('Стол чист!')}</h2>${stars(s)}<dl><dt>${__t('Ударов')}</dt><dd>${g.shots}</dd><dt>${__t('За жизни')}</dt><dd>+${bonus}</dd><dt>${__t('Очки')}${rec && old.p ? __t(', рекорд') : ''}</dt><dd>${g.score}</dd>${last ? `<dt>${__t('Очки за всю игру')}</dt><dd>${all}</dd>` : ''}</dl><div class="col">${last ? '' : __t('<button class="big" data-a="next">Дальше</button>')}<button data-a="again">${__t('Ещё раз')}</button><button data-a="map">${__t('Столы')}</button></div>`);
     for (let q = 0; q < s; q++) setTimeout(() => Snd.play('star', q), 150 + q * 180);
   }, 1000);
 }
 function lose() {
   g.ph = 'over'; fails[g.i] = (fails[g.i] || 0) + 1; Snd.play('lose');
   const me = g, skip = fails[g.i] > 1 && g.i < LEVELS.length - 1;
-  setTimeout(() => g === me && card(`<h2>Жизни кончились</h2><p>Осталось шаров: ${g.S.balls.filter(b => b.id && b.on).length}. ${g.L.tip}</p><div class="col"><button class="big" data-a="again">Ещё раз</button>${skip ? '<button data-a="skip">Пропустить стол</button>' : ''}<button data-a="map">Столы</button></div>`), 800);
+  setTimeout(() => g === me && card(`<h2>${__t('Жизни кончились')}</h2><p>${__t('Осталось шаров:')} ${g.S.balls.filter(b => b.id && b.on).length}. ${g.L.tip}</p><div class="col"><button class="big" data-a="again">${__t('Ещё раз')}</button>${skip ? __t('<button data-a="skip">Пропустить стол</button>') : ''}<button data-a="map">${__t('Столы')}</button></div>`), 800);
 }
 function pause() {
   if (sc !== 'play' || g.ph === 'over') return;
   g.paused = true;
-  card(`<h2>Пауза</h2><p>${g.L.tip}</p><div class="col"><button class="big" data-a="go">Продолжить</button><button data-a="again">Заново</button><button data-a="map">Столы</button><button data-a="music">Музыка: ${save.music ? 'да' : 'нет'}</button><button data-a="sfx">Звуки: ${save.sfx ? 'да' : 'нет'}</button><button data-a="help">Управление</button>${fsCan ? `<button data-a="full">${fsOn() ? 'Свернуть экран' : 'Во весь экран'}</button>` : ''}</div>`);
+  card(`<h2>${__t('Пауза')}</h2><p>${g.L.tip}</p><div class="col"><button class="big" data-a="go">${__t('Продолжить')}</button><button data-a="again">${__t('Заново')}</button><button data-a="map">${__t('Столы')}</button><button data-a="music">${__t('Музыка:')} ${save.music ? __t('да') : __t('нет')}</button><button data-a="sfx">${__t('Звуки:')} ${save.sfx ? __t('да') : __t('нет')}</button><button data-a="help">${__t('Управление')}</button>${fsCan ? `<button data-a="full">${fsOn() ? __t('Свернуть экран') : __t('Во весь экран')}</button>` : ''}</div>`);
 }
 const HELP = [
-  ['Телефон', [['Прицел', 'Веди пальцем по столу. Коснись точки, и кий повернётся к ней.'], ['Удар', 'Потяни полосу силы и отпусти. Передумал: верни палец в начало полосы.'], ['Винт', 'Коснись белого шара рядом с полосой: верх, низ или бок.'], ['Ускорить', 'Держи палец на столе, пока шары катятся.'], ['Подсказка', 'В трюках коснись номера или названия стола.'], ['Пауза', 'Кнопка в углу экрана.']]],
-  ['Компьютер', [['Прицел', 'Веди мышью. Точнее: стрелки ← →, с Shift совсем медленно.'], ['Удар', 'Зажми левую кнопку, оттяни назад и отпусти. Или ↑ ↓ для силы и пробел.'], ['Отмена', 'Правая кнопка мыши, пока тянешь.'], ['Винт', 'Щёлкни по белому шару внизу или жми W, A, S, D.'], ['Ускорить', 'Держи кнопку мыши или пробел, пока шары катятся.'], ['Клавиши', 'H подсказка в трюках, R заново, M музыка, Esc пауза.']]],
+  [__t('Телефон'), [[__t('Прицел'), __t('Веди пальцем по столу. Коснись точки, и кий повернётся к ней.')], [__t('Удар'), __t('Потяни полосу силы и отпусти. Передумал: верни палец в начало полосы.')], [__t('Винт'), __t('Коснись белого шара рядом с полосой: верх, низ или бок.')], [__t('Ускорить'), __t('Держи палец на столе, пока шары катятся.')], [__t('Подсказка'), __t('В трюках коснись номера или названия стола.')], [__t('Пауза'), __t('Кнопка в углу экрана.')]]],
+  [__t('Компьютер'), [[__t('Прицел'), __t('Веди мышью. Точнее: стрелки ← →, с Shift совсем медленно.')], [__t('Удар'), __t('Зажми левую кнопку, оттяни назад и отпусти. Или ↑ ↓ для силы и пробел.')], [__t('Отмена'), __t('Правая кнопка мыши, пока тянешь.')], [__t('Винт'), __t('Щёлкни по белому шару внизу или жми W, A, S, D.')], [__t('Ускорить'), __t('Держи кнопку мыши или пробел, пока шары катятся.')], [__t('Клавиши'), __t('H подсказка в трюках, R заново, M музыка, Esc пауза.')]]],
 ];
 // Полный экран: на телефоне включается сам с первой кнопкой «Играть», где браузер разрешает
 const root = document.documentElement, fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -198,14 +198,14 @@ function full(on) {
   try { const r = on ? fsReq.call(root, { navigationUI: 'hide' }) : (document.exitFullscreen || document.webkitExitFullscreen).call(document); r && r.catch && r.catch(() => {}); } catch (e) {}
 }
 for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => {
-  $('bFull').textContent = fsOn() ? 'Свернуть экран' : 'Во весь экран';
+  $('bFull').textContent = fsOn() ? __t('Свернуть экран') : __t('Во весь экран');
   const b = $('box').querySelector('[data-a=full]'); if (b) b.textContent = $('bFull').textContent;
 });
 let helpNext = null;
 function help(next) { // next — что сделать после закрытия
   helpNext = next;
   const h = matchMedia('(pointer: coarse)').matches ? HELP : [HELP[1], HELP[0]];
-  card(`<h2>Управление</h2><div class="help">${h.map(([n, r]) => `<div><h3>${n}</h3><dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('')}</div><p>Верхний винт ведёт биток вперёд после удара, нижний возвращает назад, боковой меняет отскок от борта.</p><button class="big" data-a="helped">Понятно</button>`);
+  card(`<h2>${__t('Управление')}</h2><div class="help">${h.map(([n, r]) => `<div><h3>${n}</h3><dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('')}</div><p>${__t('Верхний винт ведёт биток вперёд после удара, нижний возвращает назад, боковой меняет отскок от борта.')}</p><button class="big" data-a="helped">${__t('Понятно')}</button>`);
   $('box').className = 'wide'; $('card').scrollTop = 0;
   save.helped = true; store();
 }
@@ -224,7 +224,7 @@ function act(a) {
 }
 function drawMap() {
   const sum = Object.values(save.best).reduce((a, b) => a + b.s, 0);
-  $('mStars').textContent = sum + ' из ' + LEVELS.length * 3 + ' звёзд';
+  $('mStars').textContent = sum + __t(' из ') + LEVELS.length * 3 + __t(' звёзд');
   $('worlds').innerHTML = WORLDS.map((w, k) => `<div class="w" style="--ui:${w.ui}"><h2>${w.name}</h2><p>${w.sub}</p><div class="g">${LEVELS.slice(k * 6, k * 6 + 6).map((L, j) => {
     const i = k * 6 + j, T = buildTable(L), b = save.best[i];
     return `<button data-l="${i}" ${i > save.open ? 'disabled' : ''}><svg class="t" viewBox="8 8 464 254"><path fill="${w.felt[2]}" stroke="${w.wood[3]}" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd" paint-order="stroke" d="${L.p.map(p => 'M' + p.map(q => q.map(v => v.toFixed(0))).join('L') + 'Z').join('')}"/>${T.pockets.map(p => `<circle cx="${p.x | 0}" cy="${p.y | 0}" r="${p.g ? 24 : 14}" fill="#120a0e"/>`).join('')}</svg><span>${i + 1}. ${L.n}</span>${stars(b ? b.s : 0)}</button>`;
@@ -258,7 +258,7 @@ const up = e => {
   fast = false; if (!drag || drag.id !== e.pointerId || drag.k === 'pow') return;
   const d = drag; drag = null; if (sc !== 'play') return;
   if (e.type === 'pointercancel') { setPow(0); return; }
-  if (d.k === 'pull') { if (g.pow < .04) { setPow(0); tip('Зажми кнопку, оттяни мышь назад и отпусти.'); } else fire(); }
+  if (d.k === 'pull') { if (g.pow < .04) { setPow(0); tip(__t('Зажми кнопку, оттяни мышь назад и отпусти.')); } else fire(); }
   else if (d.moved <= 4) g.ang = d.a;
 };
 for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, up);

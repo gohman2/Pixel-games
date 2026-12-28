@@ -47,5 +47,5 @@
 
 ## Контакты разработчика (Play Console → Карточка магазина)
 
-E-mail: gohman2@gmail.com
+E-mail: hello@soft-brewer.com
 Политика конфиденциальности: https://github.com/gohman2/Pixel-games/blob/main/store/privacy-policy.md

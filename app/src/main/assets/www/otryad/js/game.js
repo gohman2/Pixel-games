@@ -25,8 +25,8 @@ function anyConfirm() { return PR.a || PR.s || PR.c; }
 
 // ----- данные -----
 const HEROES = [
-  { name: 'ВИХРЬ', spec: 'fox', spd: 1.55, pow: 1, jump: 4.5, kind: 'ЛИС', desc: 'БЫСТРЫЙ И ЛОВКИЙ', st: [3, 2], board: C.c },
-  { name: 'БУЛАТ', spec: 'bear', spd: 1.2, pow: 1.45, jump: 4.15, kind: 'МЕДВЕДЬ', desc: 'МЕДЛЕННЫЙ, НО МОЩНЫЙ', st: [2, 3], board: C.y }
+  { name: __t('ВИХРЬ'), spec: 'fox', spd: 1.55, pow: 1, jump: 4.5, kind: __t('ЛИС'), desc: __t('БЫСТРЫЙ И ЛОВКИЙ'), st: [3, 2], board: C.c },
+  { name: __t('БУЛАТ'), spec: 'bear', spd: 1.2, pow: 1.45, jump: 4.15, kind: __t('МЕДВЕДЬ'), desc: __t('МЕДЛЕННЫЙ, НО МОЩНЫЙ'), st: [2, 3], board: C.y }
 ];
 const EN = {
   rat: { spec: 'rat', hp: 10, spd: 0.8, dmg: 2, reach: 22, wind: 16, score: 100, ai: 'melee' },
@@ -39,17 +39,17 @@ const EN = {
   drone: { hp: 4, spd: 1.2, dmg: 2, score: 150, ai: 'fly', h: 14, w: 9 }
 };
 const LV = [
-  { name: 'РЖАВЫЙ КАНЬОН', story: 'Крысоботы Профессора Шестерни перекрыли каньон. Пробейся к их заводу!', mode: 'brawl', theme: 'canyon', len: 1650, music: 'l1', boss: 'dozer',
+  { name: __t('РЖАВЫЙ КАНЬОН'), story: __t('Крысоботы Профессора Шестерни перекрыли каньон. Пробейся к их заводу!'), mode: 'brawl', theme: 'canyon', len: 1650, music: 'l1', boss: 'dozer',
     waves: [{ x: 140, e: ['rat', 'rat'] }, { x: 420, e: ['rat', 'rat', 'rat'] }, { x: 720, e: ['spring', 'rat', 'spring'] }, { x: 1020, e: ['rat', 'spring', 'rat', 'rat'] }],
     props: [[300, 140, 'crate'], [580, 160, 'barrel'], [880, 128, 'crate'], [1200, 150, 'crate']] },
-  { name: 'ТУРБО-ТОННЕЛЬ', story: 'Завод связан с городом длинным тоннелем. Вставай на доску и жми на газ!', mode: 'runner', theme: 'tunnel', dist: 11000, v0: 3.2, v1: 5.0, music: 'l2', boss: 'biker', arena: 'tunnelB' },
-  { name: 'ЛИФТОВАЯ ШАХТА', story: 'Грузовой лифт едет в глубину. Сверху прыгают крысоботы и летят дроны.', mode: 'elev', theme: 'shaft', music: 'l3', boss: 'crane',
+  { name: __t('ТУРБО-ТОННЕЛЬ'), story: __t('Завод связан с городом длинным тоннелем. Вставай на доску и жми на газ!'), mode: 'runner', theme: 'tunnel', dist: 11000, v0: 3.2, v1: 5.0, music: 'l2', boss: 'biker', arena: 'tunnelB' },
+  { name: __t('ЛИФТОВАЯ ШАХТА'), story: __t('Грузовой лифт едет в глубину. Сверху прыгают крысоботы и летят дроны.'), mode: 'elev', theme: 'shaft', music: 'l3', boss: 'crane',
     waves: [['rat', 'rat', 'drone'], ['gunner', 'rat', 'spring'], ['drone', 'drone', 'rat', 'rat'], ['gunner', 'gunner', 'spring', 'rat'], ['spring', 'drone', 'rat2', 'gunner', 'drone']] },
-  { name: 'ЛЕДЯНАЯ РЕКА', story: 'Шахта вывела к замёрзшей реке. Держись на доске и следи за сосульками!', mode: 'runner', theme: 'river', dist: 13000, v0: 3.6, v1: 5.6, music: 'l4', boss: 'crab', arena: 'iceB' },
-  { name: 'НЕОНОВЫЙ КВАРТАЛ', story: 'Город захватила банда Диджея Вольта. Тут враги с щитами и клинками.', mode: 'brawl', theme: 'city', len: 2300, music: 'l5', boss: 'volt',
+  { name: __t('ЛЕДЯНАЯ РЕКА'), story: __t('Шахта вывела к замёрзшей реке. Держись на доске и следи за сосульками!'), mode: 'runner', theme: 'river', dist: 13000, v0: 3.6, v1: 5.6, music: 'l4', boss: 'crab', arena: 'iceB' },
+  { name: __t('НЕОНОВЫЙ КВАРТАЛ'), story: __t('Город захватила банда Диджея Вольта. Тут враги с щитами и клинками.'), mode: 'brawl', theme: 'city', len: 2300, music: 'l5', boss: 'volt',
     waves: [{ x: 140, e: ['rat2', 'rat2', 'gunner'] }, { x: 440, e: ['shield', 'rat2', 'rat2'] }, { x: 760, e: ['blade', 'blade', 'drone'] }, { x: 1080, e: ['brute', 'rat2', 'gunner'] }, { x: 1400, e: ['shield', 'blade', 'drone', 'rat2'] }, { x: 1720, e: ['brute', 'shield', 'gunner', 'blade'] }],
     props: [[300, 150, 'barrel'], [650, 125, 'crate'], [1200, 160, 'barrel'], [1600, 130, 'crate'], [1900, 150, 'crate']] },
-  { name: 'КРЕПОСТЬ ШЕСТЕРНИ', story: 'Логово Профессора. Верни кристалл Долины. Это последний бой!', mode: 'brawl', theme: 'fortress', len: 2150, music: 'l6', boss: 'mech',
+  { name: __t('КРЕПОСТЬ ШЕСТЕРНИ'), story: __t('Логово Профессора. Верни кристалл Долины. Это последний бой!'), mode: 'brawl', theme: 'fortress', len: 2150, music: 'l6', boss: 'mech',
     waves: [{ x: 140, e: ['rat2', 'rat2', 'blade', 'gunner'] }, { x: 450, e: ['shield', 'shield', 'drone', 'drone'] }, { x: 760, e: ['brute', 'blade', 'blade'] }, { x: 1060, e: ['gunner', 'gunner', 'shield', 'rat2', 'spring'] }, { x: 1360, e: ['brute', 'brute', 'drone'] }, { x: 1600, e: ['blade', 'shield', 'gunner', 'spring', 'rat2', 'drone'] }],
     props: [[300, 140, 'barrel'], [900, 160, 'crate'], [1450, 130, 'barrel'], [1750, 150, 'crate']] }
 ];
@@ -95,7 +95,7 @@ function boom(x, y, z, big) { fx('boom', x, y, z, { life: big ? 26 : 18, r: big 
 function dust(x, y) { for (let i = 0; i < 3; i++) fx('dust', x + rnd(-8, 8), y, 0, { life: 16, vx: rnd(-0.6, 0.6), vz: 0.3 }); }
 function addScore(n) {
   G.score += n;
-  if (G.score >= G.nextLife) { G.nextLife += 25000; G.lives++; AU.sfx('1up'); if (G.p) pop('+1 ЖИЗНЬ', G.p.x, G.p.y, G.p.z, C.gn2, G.mode === 'runner'); }
+  if (G.score >= G.nextLife) { G.nextLife += 25000; G.lives++; AU.sfx('1up'); if (G.p) pop(__t('+1 ЖИЗНЬ'), G.p.x, G.p.y, G.p.z, C.gn2, G.mode === 'runner'); }
 }
 function drop(x, y) {
   const r = Math.random();
@@ -120,7 +120,7 @@ function loseLife() {
   G.lives--;
   if (G.lives <= 0) { G.lives = 0; gameOver(); return; }
   p.hp = p.max; p.inv = 170; p.t = 0; p.flash = 0;
-  if (G.mode === 'runner') { G.banner = 'ЕЩЁ ПОПЫТКА!'; G.bannerT = 70; return; }
+  if (G.mode === 'runner') { G.banner = __t('ЕЩЁ ПОПЫТКА!'); G.bannerT = 70; return; }
   p.st = 'respawn'; p.z = 110; p.vz = 0; p.x = clamp(p.x, G.cam + 40, G.cam + W - 40);
 }
 function gameOver() { save.hi = Math.max(save.hi, G.score); store(); scene('over'); AU.over(); G.musicName = ''; }
@@ -333,7 +333,7 @@ function bossStrike(b, reach, dmg, knock, ry) {
 function summon(types) { types.forEach((t, i) => { const e = spawnEnemy(t, null, null); if (G.mode === 'elev' || G.L.mode === 'runner') { e.x = i % 2 ? G.cam - 18 : G.cam + W + 18; } }); }
 const BOSS = {
   dozer: {
-    make: () => ({ name: 'БУЛЬДОЗЕР', hp: 72, w: 26, h: 50, dyx: 6, x: G.cam + W + 50, y: 140, timer: 200 }),
+    make: () => ({ name: __t('БУЛЬДОЗЕР'), hp: 72, w: 26, h: 50, dyx: 6, x: G.cam + W + 50, y: 140, timer: 200 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y, angry = b.hp < b.max / 2;
       if (angry && !b.summoned) { b.summoned = true; summon(['rat', 'rat']); }
@@ -365,7 +365,7 @@ const BOSS = {
     }
   },
   biker: {
-    make: () => ({ name: 'КЛЫК-БАЙКЕР', hp: 80, w: 12, h: 44, dyx: 4, x: W + 60, y: 140, mounted: true, guard: true, runs: 0, side: 1 }),
+    make: () => ({ name: __t('КЛЫК-БАЙКЕР'), hp: 80, w: 12, h: 44, dyx: 4, x: W + 60, y: 140, mounted: true, guard: true, runs: 0, side: 1 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y;
       switch (b.st) {
@@ -414,7 +414,7 @@ const BOSS = {
     }
   },
   crane: {
-    make: () => ({ name: 'ПАУК-КРАН', hp: 90, w: 30, h: 30, dyx: 8, x: W / 2, y: 136, z: 140, guard: true, bombs: 0 }),
+    make: () => ({ name: __t('ПАУК-КРАН'), hp: 90, w: 30, h: 30, dyx: 8, x: W / 2, y: 136, z: 140, guard: true, bombs: 0 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y;
       if (b.hp < b.max / 2 && !b.summoned) { b.summoned = true; summon(['drone', 'drone']); }
@@ -453,7 +453,7 @@ const BOSS = {
     }
   },
   crab: {
-    make: () => ({ name: 'ЛЕДЯНОЙ КРАБ', hp: 100, w: 30, h: 36, dyx: 6, x: W + 60, y: 140, n: 0 }),
+    make: () => ({ name: __t('ЛЕДЯНОЙ КРАБ'), hp: 100, w: 30, h: 36, dyx: 6, x: W + 60, y: 140, n: 0 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y;
       switch (b.st) {
@@ -488,7 +488,7 @@ const BOSS = {
     }
   },
   volt: {
-    make: () => ({ name: 'ДИДЖЕЙ ВОЛЬТ', hp: 110, w: 12, h: 44, dyx: 4, x: G.cam + W - 60, y: 140, timer: 140 }),
+    make: () => ({ name: __t('ДИДЖЕЙ ВОЛЬТ'), hp: 110, w: 12, h: 44, dyx: 4, x: G.cam + W - 60, y: 140, timer: 140 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y, angry = b.hp < b.max / 2;
       if (angry && !b.summoned) { b.summoned = true; summon(['drone', 'drone']); }
@@ -523,10 +523,10 @@ const BOSS = {
     }
   },
   mech: {
-    make: () => ({ name: 'ПРОФЕССОР ШЕСТЕРНЯ', hp: 160, w: 30, h: 70, dyx: 8, x: G.cam + W + 60, y: 140, ph: 0, timer: 100, n: 0 }),
+    make: () => ({ name: __t('ПРОФЕССОР ШЕСТЕРНЯ'), hp: 160, w: 30, h: 70, dyx: 8, x: G.cam + W + 60, y: 140, ph: 0, timer: 100, n: 0 }),
     upd(b) {
       const p = G.p, dx = p.x - b.x, dy = p.y - b.y;
-      if (b.hp <= b.max / 2 && !b.ph) { b.ph = 1; AU.sfx('roar'); G.shake = 20; G.banner = 'ПРОФЕССОР В ЯРОСТИ!'; G.bannerT = 90; }
+      if (b.hp <= b.max / 2 && !b.ph) { b.ph = 1; AU.sfx('roar'); G.shake = 20; G.banner = __t('ПРОФЕССОР В ЯРОСТИ!'); G.bannerT = 90; }
       const sp = b.ph ? 1.4 : 1;
       if (b.ph && b.st !== 'die' && G.t % 400 === 0 && alive() < 2) summon(Math.random() < 0.5 ? ['drone'] : ['blade']);
       switch (b.st) {
@@ -577,7 +577,7 @@ function spawnBoss() {
   const L = G.L, def = BOSS[L.boss];
   const b = Object.assign({ k: 'boss', type: L.boss, z: 0, vx: 0, vz: 0, f: -1, st: 'intro', t: 0, inv: 0, flash: 0, hitId: -1 }, def.make());
   b.max = b.hp; G.boss = b; G.bossSpawned = true;
-  setMusic('boss'); G.banner = 'БОСС: ' + b.name; G.bannerT = 130; AU.sfx('roar');
+  setMusic('boss'); G.banner = __t('БОСС: ') + b.name; G.bannerT = 130; AU.sfx('roar');
 }
 function updBoss(b) {
   b.t++; if (b.inv > 0) b.inv--; if (b.flash > 0) b.flash--;
@@ -635,10 +635,10 @@ function updPicks() {
     if (k.age > 20 && Math.abs(p.x - k.x) < 12 && Math.abs(p.y - k.y) < 9 && p.z < 12 && !pDown()) {
       k.dead = true;
       switch (k.t) {
-        case 'food': p.hp = Math.min(p.max, p.hp + 6); AU.sfx('pick'); pop('+ЗДОРОВЬЕ', k.x, k.y, 0, C.gn2); break;
-        case 'cake': p.hp = p.max; AU.sfx('pick'); pop('ВСЁ ЗДОРОВЬЕ', k.x, k.y, 0, C.gn2); break;
+        case 'food': p.hp = Math.min(p.max, p.hp + 6); AU.sfx('pick'); pop(__t('+ЗДОРОВЬЕ'), k.x, k.y, 0, C.gn2); break;
+        case 'cake': p.hp = p.max; AU.sfx('pick'); pop(__t('ВСЁ ЗДОРОВЬЕ'), k.x, k.y, 0, C.gn2); break;
         case 'gem': addScore(500); AU.sfx('coin'); pop('500', k.x, k.y, 0, C.c); break;
-        case '1up': G.lives++; AU.sfx('1up'); pop('+1 ЖИЗНЬ', k.x, k.y, 0, C.gn2); break;
+        case '1up': G.lives++; AU.sfx('1up'); pop(__t('+1 ЖИЗНЬ'), k.x, k.y, 0, C.gn2); break;
       }
     }
     if (k.age > 700) k.dead = true;
@@ -665,7 +665,7 @@ function updPlayer() {
       else if (PR.b) { p.st = 'jump'; p.vz = h.jump; p.vx = dx * h.spd * 1.15; p.air = false; p.t = 0; AU.sfx('jump'); }
       else if (PR.c) {
         if (p.meter >= 100) { p.st = 'spin'; p.t = 0; p.meter = 0; p.inv = 56; AU.sfx('special'); p.atkId++; }
-        else { AU.sfx('block'); pop('НЕТ ЭНЕРГИИ', p.x, p.y, p.z, C.g2); }
+        else { AU.sfx('block'); pop(__t('НЕТ ЭНЕРГИИ'), p.x, p.y, p.z, C.g2); }
       }
       break;
     case 'atk': {
@@ -750,12 +750,12 @@ function updRunner() {
   if (p.z > 0 || p.vz > 0) { p.z += p.vz; p.vz -= 0.22; if (p.z <= 0) { p.z = 0; p.vz = 0; AU.sfx('land'); } }
   if (PR.a && p.punch <= 0) { p.punch = 14; AU.sfx('swing'); }
   if (p.punch > 0) p.punch--;
-  if (PR.c && p.meter >= 100) { p.meter = 0; p.inv = Math.max(p.inv, 240); AU.sfx('special'); G.banner = 'ЩИТ!'; G.bannerT = 50; }
+  if (PR.c && p.meter >= 100) { p.meter = 0; p.inv = Math.max(p.inv, 240); AU.sfx('special'); G.banner = __t('ЩИТ!'); G.bannerT = 50; }
   for (const o of R.obs) { o.x -= R.v * (o.sm || 1); o.age = (o.age || 0) + 1; runCol(o); }
   R.obs = R.obs.filter(o => !o.dead && o.x > -70);
   if (R.done && R.obs.length === 0) {
     R.endT++;
-    if (R.endT === 1) { G.banner = 'ФИНИШ!'; G.bannerT = 80; AU.sfx('start'); }
+    if (R.endT === 1) { G.banner = __t('ФИНИШ!'); G.bannerT = 80; AU.sfx('start'); }
     if (R.endT > 90) toArena();
   }
 }
@@ -789,7 +789,7 @@ function runCol(o) {
   const punchHit = p.punch >= 4 && p.punch <= 11 && inLane && o.x - p.x > -4 && o.x - p.x < 32;
   switch (o.t) {
     case 'coin': if (inLane && near && p.z < 22) { o.dead = true; addScore(100); AU.sfx('coin'); } break;
-    case 'heart': if (inLane && near && p.z < 22) { o.dead = true; p.hp = Math.min(p.max, p.hp + 5); AU.sfx('pick'); pop('+ЗДОРОВЬЕ', p.x, p.y, 0, C.gn2, true); } break;
+    case 'heart': if (inLane && near && p.z < 22) { o.dead = true; p.hp = Math.min(p.max, p.hp + 5); AU.sfx('pick'); pop(__t('+ЗДОРОВЬЕ'), p.x, p.y, 0, C.gn2, true); } break;
     case 'low': if (inLane && near && p.z < 11) runHit(o, 3); break;
     case 'crate':
       if (punchHit) { o.dead = true; addScore(200); AU.sfx('hit'); p.meter = Math.min(100, p.meter + 20); for (let i = 0; i < 6; i++) fx('debris', o.x + G.cam, LANES[o.lane], 8, { life: 30, vx: rnd(-1, 3), vz: rnd(1, 3), c: C.br }); }
@@ -873,9 +873,9 @@ function tapItem() {
   return -1;
 }
 function titleItems() {
-  const it = [{ label: 'НОВАЯ ИГРА', act: () => { scene('select'); G.sel = save.hero || 0; G.next = 0; } }];
-  if (save.max > 0) it.push({ label: 'ПРОДОЛЖИТЬ: УРОВЕНЬ ' + (save.max + 1), act: () => { scene('select'); G.sel = save.hero || 0; G.next = save.max; } });
-  it.push({ label: 'ЗВУК: ' + (save.sound ? 'ВКЛ' : 'ВЫКЛ'), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } });
+  const it = [{ label: __t('НОВАЯ ИГРА'), act: () => { scene('select'); G.sel = save.hero || 0; G.next = 0; } }];
+  if (save.max > 0) it.push({ label: __t('ПРОДОЛЖИТЬ: УРОВЕНЬ ') + (save.max + 1), act: () => { scene('select'); G.sel = save.hero || 0; G.next = save.max; } });
+  it.push({ label: __t('ЗВУК: ') + (save.sound ? __t('ВКЛ') : __t('ВЫКЛ')), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } });
   return it;
 }
 function updTitle() {
@@ -895,9 +895,9 @@ function updSelect() {
 }
 function updPause() {
   G.items = [
-    { label: 'ПРОДОЛЖИТЬ', act: () => { G.paused = false; } },
-    { label: 'ЗВУК: ' + (save.sound ? 'ВКЛ' : 'ВЫКЛ'), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } },
-    { label: 'ВЫЙТИ В МЕНЮ', act: () => { G.paused = false; scene('title'); AU.stop(); G.musicName = ''; } }
+    { label: __t('ПРОДОЛЖИТЬ'), act: () => { G.paused = false; } },
+    { label: __t('ЗВУК: ') + (save.sound ? __t('ВКЛ') : __t('ВЫКЛ')), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } },
+    { label: __t('ВЫЙТИ В МЕНЮ'), act: () => { G.paused = false; scene('title'); AU.stop(); G.musicName = ''; } }
   ];
   G.items.forEach((it, i) => it.y = 86 + i * 16);
   menuNav(G.items.length);
@@ -1068,14 +1068,14 @@ function T(s, x, y, col, sz, al, sh) {
   sz = sz || 8;
   ctx.font = (sz * K) + 'px "Press Start 2P", monospace';
   ctx.textAlign = al || 'left'; ctx.textBaseline = 'top';
-  const X = Math.round(x * K), Y = Math.round(y * K);
+  const X = __t.x(ctx, String(s).length * sz * K, Math.round(x * K), al || 'left', W * K, sz * K), Y = Math.round(y * K);
   if (sh !== false) { ctx.fillStyle = '#000'; const o = Math.max(1, Math.round(K * sz / 8)); ctx.fillText(s, X + o, Y + o); }
   ctx.fillStyle = col || C.w; ctx.fillText(s, X, Y);
 }
 function TB(s, x, y, col, sz, ocol) {
   sz = sz || 16;
   ctx.font = (sz * K) + 'px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  const X = Math.round(x * K), Y = Math.round(y * K), o = K * 2;
+  const X = __t.x(ctx, String(s).length * sz * K, Math.round(x * K), 'center', W * K, sz * K), Y = Math.round(y * K), o = K * 2;
   ctx.fillStyle = '#000'; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [1, -1], [-1, 1]]) ctx.fillText(s, X + dx * o, Y + dy * o + K * 2);
   ctx.fillStyle = ocol || C.r; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.fillText(s, X + dx * K, Y + dy * K);
   ctx.fillStyle = col || C.y; ctx.fillText(s, X, Y);
@@ -1086,17 +1086,17 @@ function drawOverlay() {
   const p = G.p;
   T('x' + G.lives, 88, 3, C.w);
   T(pad(G.score, 7), W - 4, 3, C.w, 8, 'right');
-  if (p.meter >= 100 && (G.t >> 4) & 1) T('СУПЕР!', 88, 13, C.y, 8);
+  if (p.meter >= 100 && (G.t >> 4) & 1) T(__t('СУПЕР!'), 88, 13, C.y, 8);
   T(G.lvl + 1 + '-' + LV.length, W - 4, 13, C.g2, 8, 'right');
   if (G.boss) T(G.boss.name.length > 18 ? G.boss.name.slice(0, 18) : G.boss.name, 4, 171, C.w, 8);
-  if (G.mode === 'runner') T('ПУТЬ', 4, 171, C.w, 8);
+  if (G.mode === 'runner') T(__t('ПУТЬ'), 4, 171, C.w, 8);
   for (const q of G.pops) T(String(q.txt), q.scr ? q.x : q.x - G.cam, q.y, q.col, 8, 'center');
-  if (G.go > 0 && (G.go >> 4) & 1) TB('ВПЕРЁД! >>', W - 90, 50, C.w, 12, C.b);
+  if (G.go > 0 && (G.go >> 4) & 1) TB(__t('ВПЕРЁД! >>'), W - 90, 50, C.w, 12, C.b);
   if (G.bannerT > 0) TB(G.banner, W / 2, 46, C.y, G.banner.length > 16 ? 10 : 12);
-  if (G.endT > 0) TB('ПОБЕДА!', W / 2, 50, C.y, 16);
+  if (G.endT > 0) TB(__t('ПОБЕДА!'), W / 2, 50, C.y, 16);
   if (G.paused) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, cv.width, cv.height);
-    TB('ПАУЗА', W / 2, 50, C.y, 16);
+    TB(__t('ПАУЗА'), W / 2, 50, C.y, 16);
     G.items.forEach((it, i) => T((G.menu === i ? '> ' : '  ') + it.label, W / 2, it.y, G.menu === i ? C.y : C.w, 8, 'center'));
   }
 }
@@ -1119,22 +1119,22 @@ function render() {
     case 'clear': {
       drawWorld(); ctx.drawImage(buf, 0, 0, W * K, H * K);
       ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, cv.width, cv.height);
-      TB('УРОВЕНЬ ПРОЙДЕН!', W / 2, 40, C.y, 14);
+      TB(__t('УРОВЕНЬ ПРОЙДЕН!'), W / 2, 40, C.y, 14);
       T(LV[G.lvl].name, W / 2, 70, C.w, 8, 'center');
-      T('БОНУС ЗА ЗДОРОВЬЕ: ' + G.tally, W / 2, 92, C.gn2, 8, 'center');
-      T('ОЧКИ: ' + pad(G.score, 7), W / 2, 108, C.w, 8, 'center');
-      if (G.st > 90 && (G.st >> 4) & 1) T('ЖМИ УДАР', W / 2, 140, C.y, 8, 'center');
+      T(__t('БОНУС ЗА ЗДОРОВЬЕ: ') + G.tally, W / 2, 92, C.gn2, 8, 'center');
+      T(__t('ОЧКИ: ') + pad(G.score, 7), W / 2, 108, C.w, 8, 'center');
+      if (G.st > 90 && (G.st >> 4) & 1) T(__t('ЖМИ УДАР'), W / 2, 140, C.y, 8, 'center');
       break;
     }
     case 'over': {
       g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
       if (G.p) blit(g, human(G.p.h.spec, 'down'), W / 2, 130);
       ctx.drawImage(buf, 0, 0, W * K, H * K);
-      TB('ИГРА ОКОНЧЕНА', W / 2, 36, C.r, 16, C.r0);
+      TB(__t('ИГРА ОКОНЧЕНА'), W / 2, 36, C.r, 16, C.r0);
       const sec = Math.max(0, 9 - Math.floor(G.st / 60));
-      T('ПРОДОЛЖИТЬ?  ' + sec, W / 2, 80, C.w, 8, 'center');
-      T('(НАЧНЁШЬ ЭТОТ УРОВЕНЬ ЗАНОВО)', W / 2, 96, C.g2, 8, 'center');
-      T('РЕКОРД: ' + pad(save.hi, 7), W / 2, 150, C.y, 8, 'center');
+      T(__t('ПРОДОЛЖИТЬ?  ') + sec, W / 2, 80, C.w, 8, 'center');
+      T(__t('(НАЧНЁШЬ ЭТОТ УРОВЕНЬ ЗАНОВО)'), W / 2, 96, C.g2, 8, 'center');
+      T(__t('РЕКОРД: ') + pad(save.hi, 7), W / 2, 150, C.y, 8, 'center');
       break;
     }
     case 'win': renderWin(); break;
@@ -1147,11 +1147,11 @@ function renderTitle() {
   blit(g, human('rat', 'walk' + ((G.t >> 3) & 3)), 160 + Math.sin(G.t / 60) * 30, 150, Math.cos(G.t / 60) < 0);
   g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(84, 104, 152, 52);
   ctx.drawImage(buf, 0, 0, W * K, H * K);
-  TB('ДИКИЙ ОТРЯД', W / 2, 18, C.y, 22);
-  T('БОЕВИК В СТИЛЕ 8 БИТ', W / 2, 52, C.w, 8, 'center');
+  TB(__t('ДИКИЙ ОТРЯД'), W / 2, 18, C.y, 22);
+  T(__t('БОЕВИК В СТИЛЕ 8 БИТ'), W / 2, 52, C.w, 8, 'center');
   G.items.forEach((it, i) => T((G.menu === i ? '> ' : '  ') + it.label, W / 2, it.y, G.menu === i ? C.y : C.w, 8, 'center'));
-  T('РЕКОРД ' + pad(save.hi, 7), W / 2, 70, C.y2, 8, 'center');
-  if (!TOUCHUI) T('СТРЕЛКИ, Z УДАР, X ПРЫЖОК, C СУПЕР', W / 2, 168, C.w, 6, 'center');
+  T(__t('РЕКОРД ') + pad(save.hi, 7), W / 2, 70, C.y2, 8, 'center');
+  if (!TOUCHUI) T(__t('СТРЕЛКИ, Z УДАР, X ПРЫЖОК, C СУПЕР'), W / 2, 168, C.w, 6, 'center');
 }
 function renderSelect() {
   bands(g, [[180, C.b0]]);
@@ -1163,13 +1163,13 @@ function renderSelect() {
     g.drawImage(s, Math.round(cx - s.width), Math.round(112 - s.height * 2), s.width * 2, s.height * 2);
   }
   ctx.drawImage(buf, 0, 0, W * K, H * K);
-  TB('ВЫБЕРИ БОЙЦА', W / 2, 4, C.y, 12);
+  TB(__t('ВЫБЕРИ БОЙЦА'), W / 2, 4, C.y, 12);
   for (let i = 0; i < 2; i++) {
     const h = HEROES[i], cx = i ? 240 : 80;
     T(h.name, cx, 118, G.sel === i ? C.y : C.w, 12, 'center');
     T(h.kind, cx, 134, C.g2, 8, 'center');
-    T('СКОРОСТЬ ' + '*'.repeat(h.st[0]), cx - 62, 146, C.w, 8);
-    T('СИЛА     ' + '*'.repeat(h.st[1]), cx - 62, 157, C.w, 8);
+    T(__t('СКОРОСТЬ ') + '*'.repeat(h.st[0]), cx - 62, 146, C.w, 8);
+    T(__t('СИЛА     ') + '*'.repeat(h.st[1]), cx - 62, 157, C.w, 8);
   }
 }
 function renderCard() {
@@ -1178,11 +1178,11 @@ function renderCard() {
   blit(g, human(h.spec, 'walk' + ((G.st >> 3) & 3)), x, 168);
   ctx.drawImage(buf, 0, 0, W * K, H * K);
   const L = LV[G.lvl];
-  T('УРОВЕНЬ ' + (G.lvl + 1) + ' ИЗ ' + LV.length, W / 2, 22, C.g2, 8, 'center');
+  T(__t('УРОВЕНЬ ') + (G.lvl + 1) + __t(' ИЗ ') + LV.length, W / 2, 22, C.g2, 8, 'center');
   TB(L.name, W / 2, 40, C.y, L.name.length > 15 ? 12 : 14);
   wrap(L.story.toUpperCase(), 34).forEach((ln, i) => T(ln, W / 2, 80 + i * 12, C.w, 8, 'center'));
-  T('ЖИЗНИ: ' + G.lives + '   ОЧКИ: ' + pad(G.score, 7), W / 2, 130, C.gn2, 8, 'center');
-  if (G.st > 40 && (G.st >> 4) & 1) T('ЖМИ УДАР', W / 2, 146, C.y, 8, 'center');
+  T(__t('ЖИЗНИ: ') + G.lives + __t('   ОЧКИ: ') + pad(G.score, 7), W / 2, 130, C.gn2, 8, 'center');
+  if (G.st > 40 && (G.st >> 4) & 1) T(__t('ЖМИ УДАР'), W / 2, 146, C.y, 8, 'center');
 }
 function renderWin() {
   BG.canyon(g, 0, G.t);
@@ -1194,10 +1194,10 @@ function renderWin() {
   blit(g, human('fox', (G.t >> 4) & 1 ? 'cheer' : 'idle0'), 110, 166);
   blit(g, human('bear', (G.t >> 4) & 1 ? 'idle0' : 'cheer'), 210, 166, true);
   ctx.drawImage(buf, 0, 0, W * K, H * K);
-  TB('ПОБЕДА!', W / 2, 8, C.y, 20);
-  const lines = ['ПРОФЕССОР ШЕСТЕРНЯ ПОВЕРЖЕН.', 'КРИСТАЛЛ ВЕРНУЛСЯ В ДОЛИНУ,', 'А ДИКИЙ ОТРЯД ВЕРНУЛСЯ ДОМОЙ.', 'СПАСИБО ЗА ИГРУ!'];
+  TB(__t('ПОБЕДА!'), W / 2, 8, C.y, 20);
+  const lines = [__t('ПРОФЕССОР ШЕСТЕРНЯ ПОВЕРЖЕН.'), __t('КРИСТАЛЛ ВЕРНУЛСЯ В ДОЛИНУ,'), __t('А ДИКИЙ ОТРЯД ВЕРНУЛСЯ ДОМОЙ.'), __t('СПАСИБО ЗА ИГРУ!')];
   lines.forEach((l, i) => { if (G.st > 40 + i * 50) T(l, W / 2, 38 + i * 11, i === 3 ? C.y : C.w, 8, 'center'); });
-  T('ИТОГ: ' + pad(G.score, 7) + '   РЕКОРД: ' + pad(save.hi, 7), W / 2, 172, C.w, 6, 'center');
+  T(__t('ИТОГ: ') + pad(G.score, 7) + __t('   РЕКОРД: ') + pad(save.hi, 7), W / 2, 172, C.w, 6, 'center');
 }
 
 // ===== Экран, касания, цикл =====
@@ -1276,6 +1276,6 @@ try {
 } catch (e) { }
 setTouchUI(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 layout();
-if (document.fonts && document.fonts.load) document.fonts.load('16px "Press Start 2P"', 'ДИКИЙ').catch(() => { });
+if (document.fonts && document.fonts.load) document.fonts.load('16px "Press Start 2P"', __t('ДИКИЙ')).catch(() => { });
 requestAnimationFrame(frame);
 window.GAME = { G, step, render, IN, KEYS, TOUCH, LV, startGame, startLevel, spawnBoss, save };

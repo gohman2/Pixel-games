@@ -9,6 +9,6 @@
   b.addEventListener('click', e => { e.stopPropagation(); asked = true; full(!on()); b.blur(); });
   addEventListener('click', () => { if (!asked && matchMedia('(pointer: coarse)').matches) { asked = true; full(true); } });
   addEventListener('keydown', e => { if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey) full(!on()); });
-  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { b.textContent = on() ? 'Свернуть' : 'Весь экран'; dispatchEvent(new Event('resize')); });
+  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { b.textContent = on() ? __t('Свернуть') : __t('Весь экран'); dispatchEvent(new Event('resize')); });
   setInterval(() => { const G = window.GAME && window.GAME.G; b.hidden = !!G && G.scene === 'play' && !G.paused; }, 200);
 })();

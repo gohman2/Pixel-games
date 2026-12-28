@@ -78,6 +78,10 @@ tools/build.sh
 
 Замените папку игры в `app/src/main/assets/www/<папка>/`, поднимите `versionCode` и `versionName` в `app/build.gradle.kts` и соберите заново.
 
+## Языки
+
+Русский, украинский, английский. Язык берётся из телефона, переключатель есть на полке. Русский текст остаётся в коде внутри `__t('...')`, переводы лежат в `www/i18n/<игра>.js` в виде `'русский': ['українська', 'English']`. Поменяли русскую фразу в коде: поправьте и ключ в словаре, иначе покажется русский текст.
+
 ## Публикация в Google Play
 
 Пошагово: [docs/PUBLISHING.md](docs/PUBLISHING.md). Тексты карточки: [store/listing-ru.md](store/listing-ru.md). Политика конфиденциальности: [store/privacy-policy.md](store/privacy-policy.md).
