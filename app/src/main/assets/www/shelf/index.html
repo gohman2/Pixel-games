@@ -177,8 +177,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);font-size:14px}
+footer .pol{display:inline-block;padding:12px 0;color:var(--ink);text-decoration:underline}
 </style>
-<footer><div class="wrap">Пиксельная полка · все игры внутри приложения. Назад на полку: кнопка или жест «Назад».</div></footer>
+<footer><div class="wrap">Пиксельная полка · все игры внутри приложения. Назад на полку: кнопка или жест «Назад».<br><a class="pol" href="https://zoriya.app/pixel-shelf/privacy">Политика конфиденциальности</a></div></footer>
 
 <script src="../i18n/i18n.js"></script>
 <script src="../i18n/shelf.js"></script>
@@ -288,6 +289,7 @@ $('gThumbs').onclick=e=>{const t=e.target.closest('img');if(!t)return;const g=G.
 
 function play(g){location.href='../'+g.id+'/index.html'}
 
+document.querySelector('.pol').hash=__t.lang;
 for(const b of $('lang').children){b.classList.toggle('on',b.dataset.l===__t.lang);b.setAttribute('aria-pressed',b.dataset.l===__t.lang);b.onclick=()=>{__t.set(b.dataset.l);location.reload()}}
 feat(0);auto();show();addEventListener('hashchange',show);
 }
