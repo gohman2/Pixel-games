@@ -1,6 +1,6 @@
-// Мова інтерфейсу: ru (оригінал у коді), uk, en.
-// __t('русский текст') повертає переклад зі словника i18n/<гра>.js, а без перекладу сам текст.
-// Мова: вибір на полиці (localStorage), інакше мова телефона, інакше англійська.
+// Язык интерфейса: ru (оригинал в коде), uk, en.
+// __t('русский текст') возвращает перевод из словаря i18n/<игра>.js, а без перевода сам текст.
+// Язык: выбор на полке (localStorage), иначе язык телефона, иначе английский.
 var __t = (function () {
   var KEY = 'shelf_lang', ALL = ['uk', 'en', 'ru'], lang, dict = {};
   try { lang = localStorage.getItem(KEY); } catch (e) { }
@@ -14,16 +14,16 @@ var __t = (function () {
   t.lang = lang;
   t.add = function (d) { for (var k in d) dict[k] = d[k]; };
   t.set = function (l) { try { localStorage.setItem(KEY, l); } catch (e) { } };
-  // Розмір шрифту, з яким рядок влазить у кнопку шириною w (шрифт моноширинний)
+  // Размер шрифта, с которым строка влезает в кнопку шириной w (шрифт моноширинный)
   t.z = function (z, s, w) { return Math.max(4, Math.min(z, w / Math.max(1, String(s).length))); };
-  // Тримає рядок шириною w у межах екрана: зсуває, а задовгий ще й стискає. Повертає новий x
+  // Держит строку шириной w в пределах экрана: сдвигает, а слишком длинную ещё и сжимает. Возвращает новый x
   t.x = function (c, w, x, al, W, size) {
     if (lang === 'ru') return x;
     var a = al === 'center' ? w / 2 : al === 'right' ? w : 0, max = W - 4;
     if (w > max) { c.font = size * max / w + 'px "Press Start 2P",monospace'; a *= max / w; w = max; }
     return Math.max(a + 2, Math.min(x, W - 2 - w + a));
   };
-  // Перекладає готову розмітку сторінки
+  // Переводит готовую разметку страницы
   t.dom = function () {
     if (lang === 'ru') return;
     var tr = function (s) { var k = s.trim().replace(/\s+/g, ' '), v = k && t(k); return v && v !== k ? s.replace(s.trim(), function () { return v; }) : s; };
