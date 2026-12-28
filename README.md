@@ -47,7 +47,7 @@ docs/PUBLISHING.md           пошаговая публикация в Play Con
 ## Ключ подписи
 
 Ключ (`key.jks`) и пароли (`keystore.properties`) **в репозиторий не кладутся** (см. `.gitignore`), потому что по ним любой может подписывать обновления от вашего имени.
-Положите оба файла в корень репозитория локально. Образец: `keystore.properties.example`.
+Оба файла лежат локально в папке `google-play-key+pass/` в корне репозитория (она в `.gitignore`). Образец: `keystore.properties.example`.
 
 ## Сборка
 

@@ -2,6 +2,7 @@
 *.jks
 *.keystore
 keystore.properties
+google-play-key+pass/
 
 # Сборка
 build/

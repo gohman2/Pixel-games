@@ -4,11 +4,13 @@ plugins {
     id("com.android.application")
 }
 
-// Данные ключа подписи лежат в keystore.properties рядом с этим репозиторием.
+// Данные ключа подписи: google-play-key+pass/keystore.properties или keystore.properties в корне.
+// storeFile указывается относительно папки, где лежит keystore.properties.
 // Файл и сам ключ в git не попадают (см. .gitignore). Образец: keystore.properties.example
+val keystoreFile = listOf("google-play-key+pass/keystore.properties", "keystore.properties")
+    .map { rootProject.file(it) }.firstOrNull { it.exists() }
 val keystoreProps = Properties().apply {
-    val f = rootProject.file("keystore.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    keystoreFile?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -26,7 +28,7 @@ android {
     signingConfigs {
         create("release") {
             if (keystoreProps.isNotEmpty()) {
-                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storeFile = keystoreFile!!.parentFile.resolve(keystoreProps.getProperty("storeFile"))
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
