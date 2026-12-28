@@ -1,5 +1,6 @@
-package ru.pixelshelf.app;
+package com.softbrewer.pixelshelf;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -20,6 +21,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class MainActivity extends Activity {
@@ -149,7 +151,7 @@ public class MainActivity extends Activity {
     }
 
     static String mime(String p) {
-        p = p.toLowerCase();
+        p = p.toLowerCase(Locale.ROOT);
         if (p.endsWith(".html")) return "text/html";
         if (p.endsWith(".js")) return "text/javascript";
         if (p.endsWith(".css")) return "text/css";
@@ -175,6 +177,8 @@ public class MainActivity extends Activity {
     }
 
     // Android 13-15: кнопка/жест «Назад» приходит сюда.
+    // На Android 16+ работает setupBack(), поэтому предупреждение lint здесь не нужно.
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         goBack();

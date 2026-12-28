@@ -18,13 +18,13 @@ Android-приложение с восемью пиксельными ретро
 ## Как устроено
 
 - Все игры написаны на HTML5 и JavaScript и лежат в `app/src/main/assets/www/`. Главная страница: `shelf/index.html`.
-- Приложение: одно окно с WebView (`app/src/main/java/ru/pixelshelf/app/MainActivity.java`). Файлы отдаются из assets по адресу `https://appassets.androidplatform.net/`, поэтому интернет не нужен.
+- Приложение: одно окно с WebView (`app/src/main/java/com/softbrewer/pixelshelf/MainActivity.java`). Файлы отдаются из assets по адресу `https://appassets.androidplatform.net/`, поэтому интернет не нужен.
 - Игры открываются горизонтально и на весь экран, полка в любой ориентации. Кнопка или жест «Назад» возвращают на полку.
 - Шрифты локальные, под лицензией SIL OFL (тексты лицензий в `www/fonts/licenses/`).
 
 | Параметр | Значение |
 |---|---|
-| Пакет | `ru.pixelshelf.app` (после первой публикации в Play менять нельзя) |
+| Пакет | `com.softbrewer.pixelshelf` (после первой публикации в Play менять нельзя) |
 | Версия | 1.1 (versionCode 2) |
 | minSdk | 24 (Android 7.0) |
 | targetSdk | 36 (Android 16, требование Google Play с 31 августа 2026) |

@@ -12,11 +12,11 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "ru.pixelshelf.app"
+    namespace = "com.softbrewer.pixelshelf"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "ru.pixelshelf.app"
+        applicationId = "com.softbrewer.pixelshelf"
         minSdk = 24
         targetSdk = 36
         versionCode = 2
