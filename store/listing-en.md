@@ -34,3 +34,4 @@ Feature graphic and screenshots: `store/graphics/en/`. Shared icon: `store/graph
 ## Developer contact
 
 E-mail: hello@soft-brewer.com
+Privacy policy: https://zoriya.app/pixel-shelf/privacy

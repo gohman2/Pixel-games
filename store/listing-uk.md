@@ -34,3 +34,4 @@
 ## Контакти розробника
 
 E-mail: hello@soft-brewer.com
+Політика конфіденційності: https://zoriya.app/pixel-shelf/privacy

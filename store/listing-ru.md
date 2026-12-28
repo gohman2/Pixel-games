@@ -48,4 +48,4 @@
 ## Контакты разработчика (Play Console → Карточка магазина)
 
 E-mail: hello@soft-brewer.com
-Политика конфиденциальности: https://github.com/gohman2/Pixel-games/blob/main/store/privacy-policy.md
+Политика конфиденциальности: https://zoriya.app/pixel-shelf/privacy
