@@ -25,7 +25,7 @@ Android-приложение с восемью пиксельными ретро
 | Параметр | Значение |
 |---|---|
 | Пакет | `com.softbrewer.pixelshelf` (после первой публикации в Play менять нельзя) |
-| Версия | 1.2 (versionCode 3) |
+| Версия | 1.2 (versionCode 4) |
 | minSdk | 24 (Android 7.0) |
 | targetSdk | 36 (Android 16, требование Google Play с 31 августа 2026) |
 

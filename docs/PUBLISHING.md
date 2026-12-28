@@ -21,7 +21,7 @@
 
 ## 3. Политика конфиденциальности
 
-Ссылка: https://zoriya.app/pixel-shelf/privacy. Текст страницы совпадает с `store/privacy-policy.md`: меняете одно, меняйте и другое.
+Ссылка: https://zoriya.app/pixel-shelf/privacy. Текст страницы совпадает с `store/privacy-policy.md`: меняете одно, меняйте и другое. Внутри приложения та же политика лежит в `app/src/main/assets/www/shelf/privacy.html` и открывается без интернета; внешняя ссылка нужна только для Google Play.
 Адрес временный: когда появится сайт Soft Brewer, политику перенести туда и заменить ссылку в Play Console.
 
 ## 4. Раздел «Контент приложения» (App content)

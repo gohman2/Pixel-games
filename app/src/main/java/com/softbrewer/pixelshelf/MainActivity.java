@@ -88,7 +88,9 @@ public class MainActivity extends Activity {
                 Uri u = Uri.parse(url);
                 if (HOST.equals(u.getHost())) return false;
                 String sch = u.getScheme();
-                if ("http".equals(sch) || "https".equals(sch)) {
+                if ("mailto".equals(sch)) {
+                    try { startActivity(new Intent(Intent.ACTION_SENDTO, u)); } catch (Exception ignored) {}
+                } else if ("http".equals(sch) || "https".equals(sch)) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
                 }
                 return true;
