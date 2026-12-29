@@ -18,14 +18,14 @@ Android-приложение с восемью пиксельными ретро
 ## Как устроено
 
 - Все игры написаны на HTML5 и JavaScript и лежат в `app/src/main/assets/www/`. Главная страница: `shelf/index.html`.
-- Приложение: одно окно с WebView (`app/src/main/java/ru/pixelshelf/app/MainActivity.java`). Файлы отдаются из assets по адресу `https://appassets.androidplatform.net/`, поэтому интернет не нужен.
+- Приложение: одно окно с WebView (`app/src/main/java/com/softbrewer/pixelshelf/MainActivity.java`). Файлы отдаются из assets по адресу `https://appassets.androidplatform.net/`, поэтому интернет не нужен.
 - Игры открываются горизонтально и на весь экран, полка в любой ориентации. Кнопка или жест «Назад» возвращают на полку.
 - Шрифты локальные, под лицензией SIL OFL (тексты лицензий в `www/fonts/licenses/`).
 
 | Параметр | Значение |
 |---|---|
-| Пакет | `ru.pixelshelf.app` (после первой публикации в Play менять нельзя) |
-| Версия | 1.1 (versionCode 2) |
+| Пакет | `com.softbrewer.pixelshelf` (после первой публикации в Play менять нельзя) |
+| Версия | 1.2 (versionCode 4) |
 | minSdk | 24 (Android 7.0) |
 | targetSdk | 36 (Android 16, требование Google Play с 31 августа 2026) |
 
@@ -47,7 +47,7 @@ docs/PUBLISHING.md           пошаговая публикация в Play Con
 ## Ключ подписи
 
 Ключ (`key.jks`) и пароли (`keystore.properties`) **в репозиторий не кладутся** (см. `.gitignore`), потому что по ним любой может подписывать обновления от вашего имени.
-Положите оба файла в корень репозитория локально. Образец: `keystore.properties.example`.
+Оба файла лежат локально в папке `google-play-key+pass/` в корне репозитория (она в `.gitignore`). Образец: `keystore.properties.example`.
 
 ## Сборка
 
@@ -66,7 +66,7 @@ sudo apt install aapt android-sdk-platform-23 dalvik-exchange apksigner zipalign
 tools/build.sh
 ```
 
-Результат: `dist/pixel-shelf-1.1.aab` (для Google Play) и `dist/pixel-shelf-1.1.apk` (для установки).
+Результат: `dist/pixel-shelf-1.2.aab` (для Google Play) и `dist/pixel-shelf-1.2.apk` (для установки).
 
 ## Установка на телефон
 
@@ -77,6 +77,10 @@ tools/build.sh
 ## Обновление игр
 
 Замените папку игры в `app/src/main/assets/www/<папка>/`, поднимите `versionCode` и `versionName` в `app/build.gradle.kts` и соберите заново.
+
+## Языки
+
+Русский, украинский, английский. Язык берётся из телефона, переключатель есть на полке. Русский текст остаётся в коде внутри `__t('...')`, переводы лежат в `www/i18n/<игра>.js` в виде `'русский': ['украинский', 'английский']`. Поменяли русскую фразу в коде: поправьте и ключ в словаре, иначе покажется русский текст.
 
 ## Публикация в Google Play
 
