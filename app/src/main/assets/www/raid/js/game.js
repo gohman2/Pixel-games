@@ -25,12 +25,12 @@ function anyConfirm() { return PR.a || PR.s || PR.b; }
 
 // ----- данные -----
 const HEROES = [
-  { key: 'nik', name: 'НИКИТА', spd: 1.45, jump: 5.25, dmg: 1.3, rate: 1, desc: ['МЕТКИЙ СТРЕЛОК', 'ВЫСТРЕЛ СИЛЬНЕЕ'] },
-  { key: 'vera', name: 'ВЕРА', spd: 1.6, jump: 5.6, dmg: 1, rate: 0.85, desc: ['ЛОВКАЯ И БЫСТРАЯ', 'ПРЫГАЕТ ВЫШЕ'] }
+  { key: 'nik', name: __t('НИКИТА'), spd: 1.45, jump: 5.25, dmg: 1.3, rate: 1, desc: [__t('МЕТКИЙ СТРЕЛОК'), __t('ВЫСТРЕЛ СИЛЬНЕЕ')] },
+  { key: 'vera', name: __t('ВЕРА'), spd: 1.6, jump: 5.6, dmg: 1, rate: 0.85, desc: [__t('ЛОВКАЯ И БЫСТРАЯ'), __t('ПРЫГАЕТ ВЫШЕ')] }
 ];
 const DIFF = [
-  { name: 'ЛЕГКО', hp: 3, lives: 4, cont: 99, shot: 0.8, fire: 1.35, boss: 0.8, keep: 1 },
-  { name: 'ТРУДНО', hp: 1, lives: 3, cont: 3, shot: 1.05, fire: 0.9, boss: 1.15, keep: 0 }
+  { name: __t('ЛЕГКО'), hp: 3, lives: 4, cont: 99, shot: 0.8, fire: 1.35, boss: 0.8, keep: 1 },
+  { name: __t('ТРУДНО'), hp: 1, lives: 3, cont: 3, shot: 1.05, fire: 0.9, boss: 1.15, keep: 0 }
 ];
 const WEAP = {
   N: { cd: 10, max: 4, spd: 4.6, dmg: 1, sfx: 'gun' },
@@ -130,24 +130,24 @@ function genTrain(d) {
 }
 
 const LV = [
-  { name: 'ЗИМНИЙ ЛЕС', th: 'forest', mode: 'h', song: 'l1', boss: 'walker', runEvery: 170, droneEvery: 0,
-    text: 'Снежные роботы стерегут лесную дорогу.',
+  { name: __t('ЗИМНИЙ ЛЕС'), th: 'forest', mode: 'h', song: 'l1', boss: 'walker', runEvery: 170, droneEvery: 0,
+    text: __t('Снежные роботы стерегут лесную дорогу.'),
     gen: () => genH({ seed: 101, cols: 250, th: 'forest', chunks: ['flat', 'flat', 'gap', 'step', 'plats', 'bunker', 'upper', 'spikes', 'crate'], foes: ['gun', 'gun', 'mortar', 'turret'], gifts: ['V', 'P', 'H', 'L', 'S', 'F', 'B'] }) },
-  { name: 'ЛЕДЯНОЙ ВОДОПАД', th: 'falls', mode: 'v', song: 'l2', boss: 'crab', runEvery: 0, droneEvery: 260, rockEvery: 200,
-    text: 'Карабкайся вверх по ледяным уступам!',
+  { name: __t('ЛЕДЯНОЙ ВОДОПАД'), th: 'falls', mode: 'v', song: 'l2', boss: 'crab', runEvery: 0, droneEvery: 260, rockEvery: 200,
+    text: __t('Карабкайся вверх по ледяным уступам!'),
     gen: () => genV({ seed: 202, rows: 129, gifts: ['V', 'H', 'L', 'P', 'F', 'S'] }) },
-  { name: 'ЗАВОД РОБОТОВ', th: 'factory', mode: 'h', song: 'l3', boss: 'tank', runEvery: 130, droneEvery: 420,
-    text: 'Здесь железяки собирают новых солдат.',
+  { name: __t('ЗАВОД РОБОТОВ'), th: 'factory', mode: 'h', song: 'l3', boss: 'tank', runEvery: 130, droneEvery: 420,
+    text: __t('Здесь железяки собирают новых солдат.'),
     gen: () => genH({ seed: 303, cols: 260, th: 'factory', haz: 1, hazRow: 11, chunks: ['flat', 'gap', 'step', 'plats', 'bunker', 'upper', 'hatch', 'hatch', 'crate'], foes: ['gun', 'gun', 'mortar', 'turret'], gifts: ['P', 'V', 'H', 'F', 'B', 'L', 'S'] }) },
-  { name: 'ПОЕЗД С ЁЛКАМИ', th: 'train', mode: 'auto', song: 'l4', boss: 'ship', runEvery: 150, droneEvery: 200,
-    text: 'Догони поезд, который увозит ёлки!',
+  { name: __t('ПОЕЗД С ЁЛКАМИ'), th: 'train', mode: 'auto', song: 'l4', boss: 'ship', runEvery: 150, droneEvery: 200,
+    text: __t('Догони поезд, который увозит ёлки!'),
     gen: () => genTrain({ seed: 404, cols: 240, gifts: ['V', 'H', 'L', 'F', 'P', 'S'] }) },
-  { name: 'ЛАВОВЫЕ ПЕЩЕРЫ', th: 'lava', mode: 'h', song: 'l5', boss: 'worm', runEvery: 160, droneEvery: 0,
-    text: 'Осторожно, не наступай в лаву!',
+  { name: __t('ЛАВОВЫЕ ПЕЩЕРЫ'), th: 'lava', mode: 'h', song: 'l5', boss: 'worm', runEvery: 160, droneEvery: 0,
+    text: __t('Осторожно, не наступай в лаву!'),
     gen: () => genH({ seed: 505, cols: 260, th: 'lava', haz: 1, hazRow: 10, ceil: 1, chunks: ['flat', 'gap', 'gap', 'step', 'plats', 'rocks', 'rocks', 'upper', 'pods', 'crate'], foes: ['gun', 'hop', 'hop', 'turret'], gifts: ['V', 'H', 'L', 'P', 'F', 'S', 'B'],
       arena: (M, a) => { gnd(M, a + 6, a + 13, 10, 3); for (let x = a + 6; x <= a + 13; x++) tset(M, x, 9, 0); plat(M, a + 8, a + 11, 7); } }) },
-  { name: 'КОРАБЛЬ ПРИШЕЛЬЦЕВ', th: 'alien', mode: 'h', song: 'l6', boss: 'king', runEvery: 140, droneEvery: 300,
-    text: 'Последний бой с Королём Железяк!',
+  { name: __t('КОРАБЛЬ ПРИШЕЛЬЦЕВ'), th: 'alien', mode: 'h', song: 'l6', boss: 'king', runEvery: 140, droneEvery: 300,
+    text: __t('Последний бой с Королём Железяк!'),
     gen: () => genH({ seed: 606, cols: 270, th: 'alien', haz: 1, hazRow: 10, chunks: ['flat', 'gap', 'step', 'plats', 'pods', 'hatch', 'upper', 'bunker', 'crate'], foes: ['gun', 'hop', 'pod', 'turret'], gifts: ['V', 'L', 'H', 'F', 'P', 'S', 'B'] }) }
 ];
 
@@ -173,7 +173,7 @@ function startLevel() {
   G.p.inv = 90;
   save.max = Math.max(save.max, G.lvl); store();
   scene('play'); setMusic(L.song);
-  G.banner = 'ВПЕРЁД!'; G.bannerT = 90;
+  G.banner = __t('ВПЕРЁД!'); G.bannerT = 90;
 }
 
 // ===== Физика =====
@@ -215,7 +215,7 @@ function boom(x, y, big) {
 function pop(txt, x, y, col) { G.pops.push({ txt, x, y, age: 0, col: col || C.w }); }
 function addScore(n) {
   G.score += n;
-  if (G.score >= G.nextLife) { G.nextLife += 30000; G.lives++; AU.sfx('1up'); pop('+1 ЖИЗНЬ', G.p.x, G.p.y - 30, C.gn2); }
+  if (G.score >= G.nextLife) { G.nextLife += 30000; G.lives++; AU.sfx('1up'); pop(__t('+1 ЖИЗНЬ'), G.p.x, G.p.y - 30, C.gn2); }
   if (G.score > save.hi) save.hi = G.score;
 }
 
@@ -295,12 +295,12 @@ function collect(k) {
   k.dead = true; const p = G.p;
   AU.sfx('pick'); addScore(500);
   if (WEAP[k.item]) { p.wpn = k.item; pop(PICK_NAME[k.item], p.x, p.y - 30, C.y); }
-  else if (k.item === 'S') { p.shield = 600; AU.sfx('shield'); pop('ЩИТ!', p.x, p.y - 30, C.y); }
+  else if (k.item === 'S') { p.shield = 600; AU.sfx('shield'); pop(__t('ЩИТ!'), p.x, p.y - 30, C.y); }
   else if (k.item === 'H') {
-    if (p.hp < DF().hp) { p.hp++; pop('+СЕРДЕЧКО', p.x, p.y - 30, C.pk); }
-    else { G.lives++; AU.sfx('1up'); pop('+1 ЖИЗНЬ', p.x, p.y - 30, C.gn2); }
+    if (p.hp < DF().hp) { p.hp++; pop(__t('+СЕРДЕЧКО'), p.x, p.y - 30, C.pk); }
+    else { G.lives++; AU.sfx('1up'); pop(__t('+1 ЖИЗНЬ'), p.x, p.y - 30, C.gn2); }
   } else if (k.item === 'B') {
-    AU.sfx('bomb'); G.flash = 12; G.shake = 14; pop('ЁЛКА-БОМБА!', p.x, p.y - 30, C.gn2);
+    AU.sfx('bomb'); G.flash = 12; G.shake = 14; pop(__t('ЁЛКА-БОМБА!'), p.x, p.y - 30, C.gn2);
     for (const e of G.en) if (!e.dead && onScreen(e.x, e.y - 8, 10) && e.type !== 'gift') killEnemy(e);
     for (const s of G.es) { s.dead = true; fx('spark', s.x, s.y, { life: 12, c: C.gn2 }); }
     if (G.boss && !G.boss.dying && G.boss.ready) bossDamage(G.boss, 15);
@@ -490,7 +490,7 @@ function spawnBoss() {
   const b = { type: k, t: 0, st: 'enter', stT: 0, flash: 0, parts: [], dying: 0, ready: false, A };
   const hp = { walker: 70, crab: 90, tank: 100, ship: 120, worm: 130, king: 150 }[k];
   b.hp = b.max = Math.round(hp * mul);
-  b.name = { walker: 'СНЕЖНЫЙ ШАГОХОД', crab: 'ЛЕДЯНОЙ КРАБ', tank: 'ТАНК БРОНЕЁЖ', ship: 'ВОЗДУШНЫЙ КИТ', worm: 'МАГМОЗАВР', king: 'КОРОЛЬ ЖЕЛЕЗЯК' }[k];
+  b.name = { walker: __t('СНЕЖНЫЙ ШАГОХОД'), crab: __t('ЛЕДЯНОЙ КРАБ'), tank: __t('ТАНК БРОНЕЁЖ'), ship: __t('ВОЗДУШНЫЙ КИТ'), worm: __t('МАГМОЗАВР'), king: __t('КОРОЛЬ ЖЕЛЕЗЯК') }[k];
   if (k === 'walker') { b.x = A + W + 50; b.y = 144; b.vy = 0; b.tx = A + 240; }
   if (k === 'crab') { b.x = 160; b.y = -60; b.claws = [-1, 1].map(s => ({ s, x: 160 + s * 58, y: 56, st: 'idle', vy: 0, t: 0 })); b.turn = 0; }
   if (k === 'tank') { b.x = A + W + 60; b.y = 144; b.tx = A + 230; }
@@ -610,7 +610,7 @@ const BOSS = {
     const A = b.A, p = G.p, gy = 144;
     if (b.rise > 0) { b.rise -= 1; if (b.rise <= 0) { b.ready = true; b.stT = 80; } }
     b.phase = b.hp <= b.max / 2 ? 2 : 1;
-    if (b.phase === 2 && !b.opened) { b.opened = 1; bossShake(16); AU.sfx('bomb'); for (let i = 0; i < 6; i++) boom(b.x + rnd(-30, 30), gy - 50 + rnd(-30, 30), 1); G.banner = 'СЕРДЦЕ КОРОЛЯ!'; G.bannerT = 90; }
+    if (b.phase === 2 && !b.opened) { b.opened = 1; bossShake(16); AU.sfx('bomb'); for (let i = 0; i < 6; i++) boom(b.x + rnd(-30, 30), gy - 50 + rnd(-30, 30), 1); G.banner = __t('СЕРДЦЕ КОРОЛЯ!'); G.bannerT = 90; }
     const hy = gy + b.rise;
     b.parts = [];
     if (b.phase === 1) b.parts.push({ x: b.x - 30, y: hy - 74, w: 60, h: 62, weak: 1 });
@@ -780,10 +780,10 @@ function menuNav(n) { if (PR.u) { G.menu = (G.menu + n - 1) % n; AU.sfx('select'
 function tapItem(items) { if (!TAP) return -1; for (let i = 0; i < items.length; i++) if (Math.abs(TAP.y - (items[i].y + 4)) < 9) return i; return -1; }
 function runItem(items, i) { G.menu = i; items[i].act(); }
 function titleItems() {
-  const it = [{ label: 'НАЧАТЬ ИГРУ', act: () => { G.startLvl = 0; scene('select'); AU.sfx('select'); } }];
-  if (save.max > 0) it.push({ label: 'УРОВЕНЬ: ' + ((G.startPick || 0) + 1) + ' ' + LV[G.startPick || 0].name, act: () => { G.startLvl = G.startPick || 0; scene('select'); AU.sfx('select'); }, lr: d => { G.startPick = clamp((G.startPick || 0) + d, 0, save.max); AU.sfx('select'); } });
-  it.push({ label: 'СЛОЖНОСТЬ: ' + DF().name, act: () => { save.diff = save.diff ? 0 : 1; store(); AU.sfx('select'); }, lr: () => { save.diff = save.diff ? 0 : 1; store(); AU.sfx('select'); } });
-  it.push({ label: 'ЗВУК: ' + (save.sound ? 'ВКЛ' : 'ВЫКЛ'), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); AU.sfx('select'); } });
+  const it = [{ label: __t('НАЧАТЬ ИГРУ'), act: () => { G.startLvl = 0; scene('select'); AU.sfx('select'); } }];
+  if (save.max > 0) it.push({ label: __t('УРОВЕНЬ: ') + ((G.startPick || 0) + 1) + ' ' + LV[G.startPick || 0].name, act: () => { G.startLvl = G.startPick || 0; scene('select'); AU.sfx('select'); }, lr: d => { G.startPick = clamp((G.startPick || 0) + d, 0, save.max); AU.sfx('select'); } });
+  it.push({ label: __t('СЛОЖНОСТЬ: ') + DF().name, act: () => { save.diff = save.diff ? 0 : 1; store(); AU.sfx('select'); }, lr: () => { save.diff = save.diff ? 0 : 1; store(); AU.sfx('select'); } });
+  it.push({ label: __t('ЗВУК: ') + (save.sound ? __t('ВКЛ') : __t('ВЫКЛ')), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); AU.sfx('select'); } });
   it.forEach((x, i) => x.y = 90 + i * 11);
   return it;
 }
@@ -805,9 +805,9 @@ function updSelect() {
 function confirmHero() { store(); G.H = HEROES[save.hero]; startGame(G.startLvl || 0); }
 function pauseItems() {
   const it = [
-    { label: 'ПРОДОЛЖИТЬ', act: () => { G.paused = false; } },
-    { label: 'ЗВУК: ' + (save.sound ? 'ВКЛ' : 'ВЫКЛ'), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } },
-    { label: 'В ГЛАВНОЕ МЕНЮ', act: () => { G.paused = false; scene('title'); setMusic('title'); } }
+    { label: __t('ПРОДОЛЖИТЬ'), act: () => { G.paused = false; } },
+    { label: __t('ЗВУК: ') + (save.sound ? __t('ВКЛ') : __t('ВЫКЛ')), act: () => { save.sound = save.sound ? 0 : 1; AU.on = !!save.sound; store(); } },
+    { label: __t('В ГЛАВНОЕ МЕНЮ'), act: () => { G.paused = false; scene('title'); setMusic('title'); } }
   ];
   it.forEach((x, i) => x.y = 86 + i * 14); return it;
 }
@@ -818,8 +818,8 @@ function updPause() {
 }
 function overItems() {
   const it = [];
-  if (G.cont > 0) it.push({ label: 'ПРОДОЛЖИТЬ' + (G.cont < 50 ? ' (' + G.cont + ')' : ''), act: () => { G.cont--; G.score = 0; G.lives = DF().lives - 1; G.nextLife = 30000; G.keepW = 'N'; scene('card'); } });
-  it.push({ label: 'В ГЛАВНОЕ МЕНЮ', act: () => { scene('title'); setMusic('title'); } });
+  if (G.cont > 0) it.push({ label: __t('ПРОДОЛЖИТЬ') + (G.cont < 50 ? ' (' + G.cont + ')' : ''), act: () => { G.cont--; G.score = 0; G.lives = DF().lives - 1; G.nextLife = 30000; G.keepW = 'N'; scene('card'); } });
+  it.push({ label: __t('В ГЛАВНОЕ МЕНЮ'), act: () => { scene('title'); setMusic('title'); } });
   it.forEach((x, i) => x.y = 110 + i * 14); return it;
 }
 function updOver() {
@@ -1022,14 +1022,14 @@ function T(s, x, y, col, sz, al, sh) {
   sz = sz || 8;
   ctx.font = (sz * K) + 'px "Press Start 2P", monospace';
   ctx.textAlign = al || 'left'; ctx.textBaseline = 'top';
-  const X = Math.round(x * K), Y = Math.round(y * K);
+  const X = __t.x(ctx, String(s).length * sz * K, Math.round(x * K), al || 'left', W * K, sz * K), Y = Math.round(y * K);
   if (sh !== false) { ctx.fillStyle = '#000'; const o = Math.max(1, Math.round(K * sz / 8)); ctx.fillText(s, X + o, Y + o); }
   ctx.fillStyle = col || C.w; ctx.fillText(s, X, Y);
 }
 function TB(s, x, y, col, sz, ocol) {
   sz = sz || 16;
   ctx.font = (sz * K) + 'px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  const X = Math.round(x * K), Y = Math.round(y * K), o = K * 2;
+  const X = __t.x(ctx, String(s).length * sz * K, Math.round(x * K), 'center', W * K, sz * K), Y = Math.round(y * K), o = K * 2;
   ctx.fillStyle = '#000'; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [1, -1], [-1, 1]]) ctx.fillText(s, X + dx * o, Y + dy * o + K * 2);
   ctx.fillStyle = ocol || C.r; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.fillText(s, X + dx * K, Y + dy * K);
   ctx.fillStyle = col || C.y; ctx.fillText(s, X, Y);
@@ -1048,7 +1048,7 @@ function drawOverlay() {
   if (G.bannerT > 0) TB(G.banner, W / 2, 54, C.y, G.banner.length > 12 ? 10 : 14);
   if (G.paused) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, cv.width, cv.height);
-    TB('ПАУЗА', W / 2, 50, C.y, 16);
+    TB(__t('ПАУЗА'), W / 2, 50, C.y, 16);
     G.items.forEach((it, i) => T((G.menu === i ? '> ' : '  ') + it.label, W / 2, it.y, G.menu === i ? C.y : C.w, 8, 'center'));
   }
 }
@@ -1089,12 +1089,12 @@ function renderTitle() {
   const run = 1 + ((G.t / 6) | 0) % 4;
   blit(g, kidSpr('nik', run), 120 + Math.sin(G.t / 60) * 6, 168); blit(g, kidSpr('vera', run), 200 + Math.sin(G.t / 60 + 2) * 6, 168);
   present();
-  TB('ОГНЕННЫЙ', W / 2, 14, C.y, 18, C.r); TB('РЕЙД', W / 2, 38, C.or, 22, C.r);
-  T('НИКИТА И ВЕРА ПРОТИВ РОБОТОВ', W / 2, 70, C.w, 6, 'center');
+  TB(__t('ОГНЕННЫЙ'), W / 2, 14, C.y, 18, C.r); TB(__t('РЕЙД'), W / 2, 38, C.or, 22, C.r);
+  T(__t('НИКИТА И ВЕРА ПРОТИВ РОБОТОВ'), W / 2, 70, C.w, 6, 'center');
   const it = G.items.length && G.scene === 'title' ? G.items : titleItems();
   it.forEach((x, i) => T((G.menu === i ? '> ' : '') + x.label + (G.menu === i && x.lr ? ' <>' : ''), W / 2, x.y, G.menu === i ? C.y : C.w, 6, 'center'));
-  T(TOUCHUI ? 'ДЖОЙСТИК: БЕГ И ПРИЦЕЛ. ВНИЗ+ПРЫЖОК: СПРЫГНУТЬ' : 'СТРЕЛКИ: БЕГ И ПРИЦЕЛ  Z: ОГОНЬ  X: ПРЫЖОК', W / 2, 133, C.g2, 5, 'center');
-  T('РЕКОРД ' + pad(save.hi, 7), W / 2, 172, C.g2, 6, 'center');
+  T(TOUCHUI ? __t('ДЖОЙСТИК: БЕГ И ПРИЦЕЛ. ВНИЗ+ПРЫЖОК: СПРЫГНУТЬ') : __t('СТРЕЛКИ: БЕГ И ПРИЦЕЛ  Z: ОГОНЬ  X: ПРЫЖОК'), W / 2, 133, C.g2, 5, 'center');
+  T(__t('РЕКОРД ') + pad(save.hi, 7), W / 2, 172, C.g2, 6, 'center');
 }
 function renderSelect() {
   sceneBG('forest', 0.4);
@@ -1106,40 +1106,40 @@ function renderSelect() {
     blit(g, kidSpr(k.key, on ? 1 + ((G.t / 6) | 0) % 4 : 0), cx, 170, i === 1 && !on);
   }
   present();
-  TB('ВЫБЕРИ ГЕРОЯ', W / 2, 6, C.y, 12, C.r);
+  TB(__t('ВЫБЕРИ ГЕРОЯ'), W / 2, 6, C.y, 12, C.r);
   for (let i = 0; i < 2; i++) {
     const k = HEROES[i], on = save.hero === i, cx = i ? 240 : 80;
     T(k.name, cx, 106, on ? C.y : C.w, 8, 'center');
     T(k.desc[0], cx, 120, C.w, 6, 'center'); T(k.desc[1], cx, 130, C.g2, 6, 'center');
   }
-  if ((G.t >> 4) & 1) T(TOUCHUI ? 'КОСНИСЬ ГЕРОЯ' : '< >  ВЫБОР   Z  СТАРТ', W / 2, 152, C.w, 6, 'center');
+  if ((G.t >> 4) & 1) T(TOUCHUI ? __t('КОСНИСЬ ГЕРОЯ') : __t('< >  ВЫБОР   Z  СТАРТ'), W / 2, 152, C.w, 6, 'center');
 }
 function renderCard() {
   g.fillStyle = C.k; g.fillRect(0, 0, W, H);
   const L = LV[G.lvl]; g.drawImage(bgLayer(L.th, 0), 0, 0); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, W, H);
   blit(g, kidSpr(G.H.key, 1 + ((G.t / 6) | 0) % 4), W / 2, 150);
   present();
-  T('УРОВЕНЬ ' + (G.lvl + 1), W / 2, 30, C.w, 8, 'center');
+  T(__t('УРОВЕНЬ ') + (G.lvl + 1), W / 2, 30, C.w, 8, 'center');
   TB(L.name, W / 2, 46, C.y, L.name.length > 12 ? 11 : 14, C.r);
-  const lines = wrap((G.lvl === 0 ? 'Роботы с планеты Железяка украли все новогодние ёлки! ' : '') + L.text, 34);
+  const lines = wrap((G.lvl === 0 ? __t('Роботы с планеты Железяка украли все новогодние ёлки! ') : '') + L.text, 34);
   lines.forEach((s, i) => T(s, W / 2, 76 + i * 11, C.w, 6, 'center'));
-  T('ЖИЗНИ x' + (G.lives + 1) + '   ' + DF().name, W / 2, 162, C.g2, 6, 'center');
+  T(__t('ЖИЗНИ x') + (G.lives + 1) + '   ' + DF().name, W / 2, 162, C.g2, 6, 'center');
 }
 function renderClear() {
   sceneBG(LV[G.lvl].th, 0.2);
   blit(g, kidSpr(G.H.key, 0), W / 2, 150);
   present();
-  TB('УРОВЕНЬ ПРОЙДЕН!', W / 2, 36, C.y, 12, C.r);
-  T('БОНУС  ' + (G.clearBonus || 0), W / 2, 74, C.w, 8, 'center');
-  T('ОЧКИ   ' + pad(G.score, 7), W / 2, 88, C.w, 8, 'center');
-  if (G.st > 60 && (G.t >> 4) & 1) T('ДАЛЬШЕ >', W / 2, 166, C.y, 6, 'center');
+  TB(__t('УРОВЕНЬ ПРОЙДЕН!'), W / 2, 36, C.y, 12, C.r);
+  T(__t('БОНУС  ') + (G.clearBonus || 0), W / 2, 74, C.w, 8, 'center');
+  T(__t('ОЧКИ   ') + pad(G.score, 7), W / 2, 88, C.w, 8, 'center');
+  if (G.st > 60 && (G.t >> 4) & 1) T(__t('ДАЛЬШЕ >'), W / 2, 166, C.y, 6, 'center');
 }
 function renderOver() {
   g.fillStyle = C.k; g.fillRect(0, 0, W, H);
   blit(g, kidProne(G.H.key, true), W / 2, 150, false, false, 'v');
   present();
-  TB('ИГРА ОКОНЧЕНА', W / 2, 40, C.r, 14, C.r0);
-  T('ОЧКИ ' + pad(G.score, 7), W / 2, 76, C.w, 8, 'center');
+  TB(__t('ИГРА ОКОНЧЕНА'), W / 2, 40, C.r, 14, C.r0);
+  T(__t('ОЧКИ ') + pad(G.score, 7), W / 2, 76, C.w, 8, 'center');
   if (G.st >= 50) { const it = overItems(); it.forEach((x, i) => T((G.menu === i ? '> ' : '  ') + x.label, W / 2, x.y, G.menu === i ? C.y : C.w, 8, 'center')); }
 }
 function renderEnding() {
@@ -1153,11 +1153,11 @@ function renderEnding() {
   blit(g, portrait('nik'), 70, 150); blit(g, portrait('vera'), 250, 150);
   for (const f of G.fx) if (f.t === 'firework') { const u = f.age / f.life; for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; P.R(f.x + Math.cos(a) * u * 22, f.y + Math.sin(a) * u * 22 + u * u * 6, 2, 2, f.c); } }
   present();
-  TB('ПОБЕДА!', W / 2, 6, C.y, 16, C.r);
+  TB(__t('ПОБЕДА!'), W / 2, 6, C.y, 16, C.r);
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 26 * K, cv.width, 12 * K);
-  if (G.st > 40) T('ВСЕ ЁЛКИ ВЕРНУЛИСЬ ДОМОЙ!', W / 2, 29, C.w, 6, 'center');
-  if (G.st > 100) { ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 154 * K, cv.width, 26 * K); T('НОВЫЙ ГОД СПАСЁН!', W / 2, 156, C.y, 6, 'center'); T('НИКИТА И ВЕРА — ГЕРОИ!  ' + pad(G.score, 7), W / 2, 165, C.w, 6, 'center'); }
-  if (G.st > 300 && (G.t >> 4) & 1) T('СПАСИБО ЗА ИГРУ!', W / 2, 174, C.g2, 5, 'center');
+  if (G.st > 40) T(__t('ВСЕ ЁЛКИ ВЕРНУЛИСЬ ДОМОЙ!'), W / 2, 29, C.w, 6, 'center');
+  if (G.st > 100) { ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 154 * K, cv.width, 26 * K); T(__t('НОВЫЙ ГОД СПАСЁН!'), W / 2, 156, C.y, 6, 'center'); T(__t('НИКИТА И ВЕРА — ГЕРОИ!  ') + pad(G.score, 7), W / 2, 165, C.w, 6, 'center'); }
+  if (G.st > 300 && (G.t >> 4) & 1) T(__t('СПАСИБО ЗА ИГРУ!'), W / 2, 174, C.g2, 5, 'center');
 }
 
 // ===== Экран, касания, цикл =====
@@ -1231,6 +1231,6 @@ try {
 G.H = HEROES[save.hero] || HEROES[0];
 setTouchUI(!!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches));
 layout();
-if (document.fonts && document.fonts.load) document.fonts.load('16px "Press Start 2P"', 'РЕЙД').catch(() => { });
+if (document.fonts && document.fonts.load) document.fonts.load('16px "Press Start 2P"', __t('РЕЙД')).catch(() => { });
 requestAnimationFrame(frame);
 window.GAME = { G, step, render, IN, KEYS, TOUCH, LV, startGame, startLevel, spawnBoss, save, HEROES };

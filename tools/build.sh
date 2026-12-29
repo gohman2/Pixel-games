@@ -18,10 +18,11 @@ PKG=$(val applicationId); VC=$(val versionCode); VN=$(val versionName)
 MIN=$(val minSdk); TGT=$(val targetSdk)
 echo "Пакет $PKG, версия $VN ($VC), minSdk $MIN, targetSdk $TGT"
 
-prop() { sed -nE "s/^$1=(.*)/\1/p" keystore.properties | head -1; }
-[ -f keystore.properties ] || { echo "Нет keystore.properties (см. keystore.properties.example)"; exit 1; }
+PROPS="$ROOT/google-play-key+pass/keystore.properties"; [ -f "$PROPS" ] || PROPS="$ROOT/keystore.properties"
+prop() { sed -nE "s/^$1=(.*)/\1/p" "$PROPS" | head -1; }
+[ -f "$PROPS" ] || { echo "Нет keystore.properties (см. keystore.properties.example)"; exit 1; }
 KS=$(prop storeFile); KP=$(prop storePassword); KA=$(prop keyAlias); KK=$(prop keyPassword)
-case "$KS" in /*) ;; *) KS="$ROOT/$KS";; esac
+case "$KS" in /*) ;; *) KS="$(dirname "$PROPS")/$KS";; esac
 
 B=build/manual; rm -rf "$B"; mkdir -p "$B"/{gen,classes,res,base} dist
 # манифест: в исходнике нет package (его задаёт Gradle), добавляем
